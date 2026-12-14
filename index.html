@@ -13,7 +13,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -24,18 +24,18 @@
             obsidian: '#0D1017',
             carbon: '#131722',
             slatehud: '#1B2130',
-            ember: '#FF4D1D',
-            crimson: '#FF1E42',
+            ember: '#FF5500',
+            crimson: '#E11D48',
             arcane: '#8B5CF6',
           },
           fontFamily: {
-            hud: ['"Chakra Petch"', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            hud: ['Rajdhani', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
       }
-    }
+    };
   </script>
   <style>
     :root {
@@ -43,123 +43,105 @@
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
     * {
-      -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
     html, body {
       background-color: #06070A;
       color: #F3F4F6;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
-      user-select: none;
+      margin: 0;
+      padding: 0;
     }
-    /* Tactical Solo Leveling Grid Background */
+    button, label[for], [data-action] {
+      cursor: pointer;
+    }
     .bg-system-grid {
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(255, 77, 29, 0.14) 0%, transparent 55%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 26px 26px, 26px 26px;
+        radial-gradient(circle at 50% 0%, rgba(255, 85, 0, 0.14) 0%, transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
     }
-    /* Angled Tactical HUD Panels */
     .hud-cut {
-      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
     }
     .hud-cut-sm {
-      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
     }
-    /* Tactical Corner Brackets */
     .hud-bracket {
       position: relative;
-      border: 1px solid rgba(255, 77, 29, 0.28);
-      background: linear-gradient(165deg, rgba(19, 23, 34, 0.96) 0%, rgba(11, 13, 20, 0.98) 100%);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 77, 29, 0.15);
+      border: 1px solid rgba(255, 85, 0, 0.28);
+      background: linear-gradient(165deg, rgba(19, 23, 34, 0.96) 0%, rgba(13, 16, 23, 0.98) 100%);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 85, 0, 0.16);
     }
     .hud-bracket::before, .hud-bracket::after {
       content: '';
       position: absolute;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       pointer-events: none;
     }
     .hud-bracket::before {
       top: -1px;
       left: -1px;
-      border-top: 2px solid #FF4D1D;
-      border-left: 2px solid #FF4D1D;
+      border-top: 2px solid #FF5500;
+      border-left: 2px solid #FF5500;
     }
     .hud-bracket::after {
       bottom: -1px;
       right: -1px;
-      border-bottom: 2px solid #FF4D1D;
-      border-right: 2px solid #FF4D1D;
+      border-bottom: 2px solid #FF5500;
+      border-right: 2px solid #FF5500;
     }
     .hud-bracket-crimson {
-      border-color: rgba(255, 30, 66, 0.48);
+      border-color: rgba(225, 29, 72, 0.48);
     }
     .hud-bracket-crimson::before {
-      border-color: #FF1E42;
+      border-color: #E11D48;
     }
     .hud-bracket-crimson::after {
-      border-color: #FF1E42;
+      border-color: #E11D48;
     }
-    .hud-bracket-violet {
-      border-color: rgba(139, 92, 246, 0.45);
-    }
-    .hud-bracket-violet::before {
-      border-color: #8B5CF6;
-    }
-    .hud-bracket-violet::after {
-      border-color: #8B5CF6;
-    }
-    /* Ember & Crimson Glow */
     .ember-glow {
-      box-shadow: 0 0 18px rgba(255, 77, 29, 0.35), inset 0 0 10px rgba(255, 77, 29, 0.12);
+      box-shadow: 0 0 16px rgba(255, 85, 0, 0.35), inset 0 0 8px rgba(255, 85, 0, 0.12);
     }
     .crimson-glow {
-      box-shadow: 0 0 18px rgba(255, 30, 66, 0.35), inset 0 0 10px rgba(255, 30, 66, 0.14);
-    }
-    @keyframes pulseEmber {
-      0%, 100% { opacity: 0.85; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.03); }
-    }
-    .animate-ember {
-      animation: pulseEmber 2.4s infinite ease-in-out;
+      box-shadow: 0 0 16px rgba(225, 29, 72, 0.35), inset 0 0 8px rgba(225, 29, 72, 0.14);
     }
     @keyframes screenGlitch {
-      0% { transform: translate(0, 0); filter: hue-rotate(0deg); }
-      15% { transform: translate(-6px, 2px); filter: hue-rotate(-25deg) saturate(1.9); }
+      0% { transform: translate(0, 0); }
+      15% { transform: translate(-6px, 2px); }
       30% { transform: translate(6px, -2px); }
       45% { transform: translate(-4px, -2px); }
       60% { transform: translate(4px, 2px); }
       75% { transform: translate(-2px, 0); }
-      100% { transform: translate(0, 0); filter: none; }
+      100% { transform: translate(0, 0); }
     }
     .penalty-shake {
-      animation: screenGlitch 0.44s cubic-bezier(.36,.07,.19,.97) both;
-      box-shadow: inset 0 0 70px rgba(255, 30, 66, 0.55);
+      animation: screenGlitch 0.42s cubic-bezier(.36,.07,.19,.97) both;
+      box-shadow: inset 0 0 80px rgba(225, 29, 72, 0.65);
     }
     @keyframes floatEmber {
       0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
-      20% { opacity: 0.7; }
-      80% { opacity: 0.45; }
+      20% { opacity: 0.65; }
+      80% { opacity: 0.4; }
       100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
     .ember-particle {
       position: fixed;
       width: 3px;
       height: 3px;
-      background: #FF4D1D;
+      background: #FF5500;
       border-radius: 50%;
-      box-shadow: 0 0 6px #FF1E42;
+      box-shadow: 0 0 6px #E11D48;
       pointer-events: none;
       z-index: 1;
       animation: floatEmber linear infinite;
     }
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
-    ::-webkit-scrollbar-track { background: #06070A; }
-    ::-webkit-scrollbar-thumb { background: #262E42; border-radius: 2px; }
   </style>
 </head>
 <body class="bg-void bg-system-grid text-gray-100 pb-24">
@@ -167,35 +149,40 @@
   <!-- Ambient Floating Ember Particles -->
   <div id="ember-container" aria-hidden="true"></div>
 
-  <!-- App Container -->
+  <!-- Penalty Red Flash Overlay -->
+  <div id="penalty-flash" class="fixed inset-0 z-40 pointer-events-none bg-crimson/25 opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Main App Shell -->
   <div id="app-shell" class="max-w-md mx-auto min-h-screen relative z-10 flex flex-col" style="padding-top: var(--safe-top);">
 
-    <!-- TOP SYSTEM HUD HEADER -->
-    <header class="sticky top-0 z-30 bg-void/92 backdrop-blur-md border-b border-ember/25 px-3.5 py-2.5">
+    <!-- ========================================================= -->
+    <!-- TOP SYSTEM HUD HEADER                                     -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-30 bg-void/95 backdrop-blur-md border-b border-ember/25 px-3.5 py-2.5">
       <div class="flex items-center justify-between gap-2">
         <!-- Brand + Kanji Seal -->
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 hud-cut-sm bg-gradient-to-br from-ember to-crimson flex items-center justify-center border border-orange-400/50 ember-glow shrink-0">
-            <span class="font-hud font-bold text-base text-white leading-none">孤</span>
+            <span class="font-display font-black text-base text-white leading-none">孤</span>
           </div>
           <div>
             <div class="flex items-center gap-1.5">
-              <span class="font-hud font-bold text-sm tracking-wider text-white">ALONE PROTOCOL</span>
-              <span class="text-[9px] font-mono px-1 py-0.2 bg-ember/15 text-ember border border-ember/35">孤高</span>
+              <span class="font-display font-bold text-xs sm:text-sm tracking-wider text-white">ALONE PROTOCOL</span>
+              <span class="text-[10px] font-mono px-1.5 py-0.2 bg-ember/15 text-ember border border-ember/35">孤高</span>
             </div>
-            <div class="flex items-center gap-1.5 text-[10px] font-mono text-gray-400">
+            <div class="flex items-center gap-1.5 text-[11px] font-mono text-gray-400">
               <span id="hdr-day-badge" class="text-orange-300 font-bold">GÜN 1 / 66</span>
               <span>•</span>
               <span id="hdr-rank-badge" class="text-ember font-bold">E-RANK</span>
-              <span class="text-[9px] text-gray-500">六十六日</span>
+              <span class="text-[10px] text-gray-500">六十六日</span>
             </div>
           </div>
         </div>
 
-        <!-- Sound Toggle + Hard Mode Indicator -->
+        <!-- Hard Mode Pill + Sound Toggle -->
         <div class="flex items-center gap-1.5">
           <span id="hdr-hardmode-pill" class="hidden text-[9px] font-mono font-bold px-1.5 py-0.5 bg-crimson/20 text-crimson border border-crimson/50 tracking-wider">HARD</span>
-          <button onclick="toggleSound()" id="btn-sound-toggle" class="flex items-center gap-1 px-2 py-1 hud-cut-sm bg-carbon border border-slatehud hover:border-ember/50 text-[10px] font-mono text-gray-300 transition">
+          <button type="button" data-action="toggle-sound" class="flex items-center gap-1.5 px-2.5 py-1.5 hud-cut-sm bg-carbon border border-slatehud hover:border-ember/60 text-[10px] font-mono text-gray-200 transition">
             <svg id="icon-sound-on" class="w-3.5 h-3.5 text-ember" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
@@ -211,136 +198,132 @@
         </div>
       </div>
 
-      <!-- Compact Hunter Telemetry Strip -->
+      <!-- 4 Hunter Telemetry Stat Pills -->
       <div class="grid grid-cols-4 gap-1.5 mt-2.5 pt-2 border-t border-white/5">
-        <!-- Level -->
-        <div class="bg-obsidian/90 border border-white/10 px-2 py-1 flex items-center justify-between">
-          <span class="text-[9px] font-mono text-gray-400">LVL</span>
-          <span id="hud-level" class="font-hud font-bold text-sm text-white">1</span>
+        <div class="bg-obsidian/95 border border-white/10 px-2 py-1 flex items-center justify-between">
+          <span class="text-[10px] font-mono text-gray-400">LVL</span>
+          <span id="hud-level" class="font-display font-bold text-xs text-white">1</span>
         </div>
-        <!-- Total XP / Debt -->
-        <div class="bg-obsidian/90 border border-white/10 px-2 py-1 flex items-center justify-between">
-          <span class="text-[9px] font-mono text-gray-400">XP</span>
+        <div class="bg-obsidian/95 border border-white/10 px-2 py-1 flex items-center justify-between">
+          <span class="text-[10px] font-mono text-gray-400">XP</span>
           <span id="hud-xp" class="font-mono font-bold text-xs text-ember">0</span>
         </div>
-        <!-- Streak -->
-        <div class="bg-obsidian/90 border border-white/10 px-2 py-1 flex items-center justify-between">
+        <div class="bg-obsidian/95 border border-white/10 px-2 py-1 flex items-center justify-between">
           <svg class="w-3.5 h-3.5 text-ember" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C9.5 6 6 8.5 6 13.5C6 17.1 8.7 20 12 20C15.3 20 18 17.1 18 13.5C18 10.8 16.5 8.5 14.5 6.8C14.7 8.4 13.8 9.8 12.5 10.2C13.2 7.5 12.8 4.5 12 2Z"/>
           </svg>
-          <span id="hud-streak" class="font-hud font-bold text-sm text-orange-300">0G</span>
+          <span id="hud-streak" class="font-display font-bold text-xs text-orange-300">0G</span>
         </div>
-        <!-- Active Oaths Count -->
-        <div class="bg-obsidian/90 border border-white/10 px-2 py-1 flex items-center justify-between">
+        <div class="bg-obsidian/95 border border-white/10 px-2 py-1 flex items-center justify-between">
           <svg class="w-3.5 h-3.5 text-arcane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <rect x="3" y="11" width="18" height="11" rx="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
           </svg>
-          <span id="hud-oaths" class="font-hud font-bold text-sm text-purple-300">0</span>
+          <span id="hud-oaths" class="font-display font-bold text-xs text-purple-300">0</span>
         </div>
       </div>
 
-      <!-- XP Progress Bar to Next Level -->
+      <!-- XP Progress Bar -->
       <div class="mt-2">
-        <div class="flex justify-between text-[9px] font-mono text-gray-400 mb-0.5">
+        <div class="flex justify-between text-[10px] font-mono text-gray-400 mb-0.5">
           <span id="hud-xp-status-label">SONRAKİ SEVİYE İLERLEMESİ</span>
           <span id="hud-xp-fraction">0 / 150 XP</span>
         </div>
         <div class="w-full h-1.5 bg-obsidian overflow-hidden border border-white/10">
-          <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-crimson via-ember to-amber-400 transition-all duration-500" style="width: 0%"></div>
+          <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-crimson via-ember to-amber-400 transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
     </header>
 
-    <!-- MAIN CONTENT VIEWS -->
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT VIEWS                                        -->
+    <!-- ========================================================= -->
     <main class="flex-1 px-3.5 pt-3.5 space-y-4">
 
-      <!-- ========================================================= -->
-      <!-- TAB 1: PROTOCOL / GÖREVLER & CEZA KARTLARI                -->
-      <!-- ========================================================= -->
+      <!-- TAB 1: PROTOKOL (66-DAY MATRIX, OATH SEAL, TASKS & PENALTIES) -->
       <section id="tab-protocol" class="space-y-4">
 
-        <!-- 66-Day Dynamic Discipline Heatmap -->
+        <!-- 66-Day Discipline Matrix -->
         <div class="hud-bracket p-3.5">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between gap-2 mb-2">
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 bg-ember"></span>
-                <h2 class="font-hud font-bold text-xs tracking-wider uppercase text-white">66 GÜNLÜK DİSİPLİN MATRİSİ</h2>
+                <span class="w-2 h-2 bg-ember"></span>
+                <h2 class="font-display font-bold text-xs tracking-wider uppercase text-white">66 GÜNLÜK DİSİPLİN MATRİSİ</h2>
               </div>
-              <p class="text-[10px] font-mono text-gray-400 mt-0.5">六十六日 • Günlük net XP yoğunluğu</p>
+              <p class="text-[11px] font-mono text-gray-400 mt-0.5">六十六日 • Günlük net XP yoğunluğu</p>
             </div>
-            <button onclick="openAdvanceDayModal()" class="px-2.5 py-1.5 hud-cut-sm bg-slatehud hover:bg-ember/20 border border-ember/45 text-[10px] font-hud font-bold tracking-wider text-ember uppercase flex items-center gap-1 transition">
+            <button type="button" data-action="open-advance-day" class="px-2.5 py-1.5 hud-cut-sm bg-slatehud hover:bg-ember/20 border border-ember/50 text-[11px] font-display font-bold tracking-wider text-ember uppercase flex items-center gap-1 transition">
               <span>GÜNÜ BİTİR</span>
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polyline points="9 18 15 12 9 6" />
               </svg>
             </button>
           </div>
 
-          <!-- 66 Cells Grid (11 cols x 6 rows = 66 days) -->
+          <!-- 66 Days Grid (11 cols x 6 rows = 66 days) -->
           <div id="heatmap-grid" class="grid grid-cols-11 gap-1 my-2.5"></div>
 
-          <!-- Selected Day Telemetry Inspector + Color Legend -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[10px] font-mono">
+          <!-- Selected Day Telemetry + Intensity Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] font-mono">
             <div id="heatmap-inspector" class="text-gray-300">
               <span class="text-ember font-bold">GÜN 1:</span> 0 XP
             </div>
-            <div class="flex items-center gap-1" title="Kızıl/Mor: Ceza Günü | Gri: Boş | Sarı->Ateş: Artan XP">
-              <span class="w-2.5 h-2.5 bg-[#FF1E42] border border-red-300/50" title="Net Eksi XP (Ceza)"></span>
-              <span class="w-2.5 h-2.5 bg-[#151924] border border-white/10" title="0 XP"></span>
-              <span class="w-2.5 h-2.5 bg-[#FACC15]" title="Düşük"></span>
-              <span class="w-2.5 h-2.5 bg-[#F97316]" title="Ortalama"></span>
-              <span class="w-2.5 h-2.5 bg-[#FF4D1D]" title="Yüksek"></span>
-              <span class="w-2.5 h-2.5 bg-[#DC2626] shadow-[0_0_6px_#DC2626]" title="Rekor Gün"></span>
+            <div class="flex items-center gap-1">
+              <span class="w-2.5 h-2.5 bg-[#E11D48] border border-red-300/50" title="Ceza Günü (-XP)"></span>
+              <span class="w-2.5 h-2.5 bg-[#131722] border border-white/10" title="0 XP"></span>
+              <span class="w-2.5 h-2.5 bg-[#FACC15]" title="Düşük XP"></span>
+              <span class="w-2.5 h-2.5 bg-[#F97316]" title="Orta XP"></span>
+              <span class="w-2.5 h-2.5 bg-[#FF5500]" title="Yüksek XP"></span>
+              <span class="w-2.5 h-2.5 bg-[#DC2626]" title="Zirve XP"></span>
             </div>
           </div>
         </div>
 
-        <!-- 30-Day Global Oath Seal Banner ("Kendime Söz Ver" / 誓約) -->
+        <!-- 30-Day Global Oath Seal ("Kendime Söz Ver" / 誓約) -->
         <div class="hud-bracket p-3.5">
           <div id="oath-unlocked-view" class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 hud-cut-sm bg-ember/15 border border-ember/40 flex items-center justify-center shrink-0">
-                <span class="font-hud font-bold text-sm text-ember">誓約</span>
+              <div class="w-10 h-10 hud-cut-sm bg-ember/15 border border-ember/45 flex items-center justify-center shrink-0">
+                <span class="font-hud font-bold text-base text-ember">誓約</span>
               </div>
               <div>
-                <div class="font-hud font-bold text-xs text-white tracking-wide uppercase">30 GÜNLÜK YEMİN MÜHRÜ</div>
-                <p class="text-[10px] text-gray-400 leading-snug">Tüm protokolü kilitle veya tekil görev mühürle.</p>
+                <div class="font-display font-bold text-xs text-white tracking-wide uppercase">30 GÜNLÜK YEMİN MÜHRÜ</div>
+                <p class="text-[11px] text-gray-400 leading-snug">Tüm protokolü kilitle veya tekil görev mühürle.</p>
               </div>
             </div>
-            <button onclick="openGlobalOathModal()" class="px-3 py-2 hud-cut-sm bg-gradient-to-r from-ember to-crimson text-white font-hud font-bold text-xs tracking-wider uppercase ember-glow shrink-0 active:scale-95 transition">
+            <button type="button" data-action="open-global-oath" class="px-3 py-2.5 hud-cut-sm bg-gradient-to-r from-ember to-crimson text-white font-display font-bold text-[11px] tracking-wider uppercase ember-glow shrink-0 active:scale-95 transition">
               KENDİME SÖZ VER
             </button>
           </div>
 
           <div id="oath-locked-view" class="hidden flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 hud-cut-sm bg-ember/20 border border-ember flex items-center justify-center shrink-0 animate-ember">
+              <div class="w-10 h-10 hud-cut-sm bg-ember/20 border border-ember flex items-center justify-center shrink-0">
                 <svg class="w-4 h-4 text-ember" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </div>
               <div>
-                <div class="font-hud font-bold text-xs text-ember tracking-wider uppercase">誓約 TOPLU YEMİN MÜHRÜ AKTİF</div>
-                <div class="text-[10px] font-mono text-gray-300 mt-0.5">
+                <div class="font-display font-bold text-xs text-ember tracking-wider uppercase">誓約 TOPLU YEMİN MÜHRÜ AKTİF</div>
+                <div class="text-[11px] font-mono text-gray-300 mt-0.5">
                   Kalan Süre: <span id="oath-countdown" class="text-white font-bold">29G 23S 59D</span>
                 </div>
               </div>
             </div>
-            <span class="text-[9px] font-mono px-2 py-1 bg-ember/15 border border-ember/40 text-ember uppercase">MÜHÜRLÜ</span>
+            <span class="text-[10px] font-mono px-2 py-1 bg-ember/15 border border-ember/40 text-ember uppercase">MÜHÜRLÜ</span>
           </div>
         </div>
 
-        <!-- Quest Controls & Filter Tabs -->
+        <!-- Quest Filter Tabs + "+ YENİ KAYIT" Trigger -->
         <div class="flex items-center justify-between gap-2">
-          <div class="flex bg-obsidian border border-white/10 p-0.5 text-[11px] font-hud font-bold">
-            <button onclick="setQuestFilter('active')" id="qfilter-active" class="px-2.5 py-1.5 bg-ember text-white transition">GÖREVLER (<span id="count-active">0</span>)</button>
-            <button onclick="setQuestFilter('done')" id="qfilter-done" class="px-2.5 py-1.5 text-gray-400 hover:text-white transition">TAMAM (<span id="count-done">0</span>)</button>
-            <button onclick="setQuestFilter('penalties')" id="qfilter-penalties" class="px-2.5 py-1.5 text-gray-400 hover:text-white transition">CEZALAR (<span id="count-penalties">0</span>)</button>
+          <div class="flex bg-obsidian border border-white/10 p-0.5 text-[11px] font-display font-bold">
+            <button type="button" data-action="filter-quests" data-filter="active" id="qfilter-active" class="px-2.5 py-1.5 bg-ember text-white transition">GÖREVLER (<span id="count-active">0</span>)</button>
+            <button type="button" data-action="filter-quests" data-filter="done" id="qfilter-done" class="px-2.5 py-1.5 text-gray-400 hover:text-white transition">TAMAM (<span id="count-done">0</span>)</button>
+            <button type="button" data-action="filter-quests" data-filter="penalties" id="qfilter-penalties" class="px-2.5 py-1.5 text-gray-400 hover:text-white transition">CEZALAR (<span id="count-penalties">0</span>)</button>
           </div>
-          <button onclick="openCreateModal()" class="px-3 py-1.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-hud font-bold text-xs tracking-wider uppercase flex items-center gap-1 ember-glow active:scale-95 transition">
+          <button type="button" data-action="open-create-modal" class="px-3 py-2 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-display font-bold text-[11px] tracking-wider uppercase flex items-center gap-1 ember-glow active:scale-95 transition">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8">
               <line x1="12" y1="5" x2="12" y2="19" />
               <line x1="5" y1="12" x2="19" y2="12" />
@@ -349,61 +332,51 @@
           </button>
         </div>
 
-        <!-- Quests & Penalty Cards Container -->
+        <!-- Dynamic Quests / Penalties List -->
         <div id="quests-list" class="space-y-2.5"></div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 2: FOCUS ARENA (POMODORO REAKTÖRÜ)                    -->
-      <!-- ========================================================= -->
+      <!-- TAB 2: ODAK ARENASI (FOCUS TIMER) -->
       <section id="tab-arena" class="hidden space-y-4">
         <div class="hud-bracket p-4">
           <div class="flex items-center justify-between mb-3">
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 bg-ember"></span>
-                <h2 class="font-hud font-bold text-xs tracking-wider uppercase text-white">ODAK ARENASI (POMODORO)</h2>
+                <span class="w-2 h-2 bg-ember"></span>
+                <h2 class="font-display font-bold text-xs tracking-wider uppercase text-white">ODAK ARENASI (POMODORO)</h2>
               </div>
-              <p class="text-[10px] font-mono text-gray-400">Derin odak seanslarıyla XP ve ODAK statı kazan</p>
+              <p class="text-[11px] font-mono text-gray-400">Derin odak seanslarıyla XP ve FOC statı kazan</p>
             </div>
-            <span class="text-[10px] font-mono px-2 py-0.5 bg-ember/15 border border-ember/40 text-ember">覚醒</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 bg-ember/15 border border-ember/40 text-ember">覚醒</span>
           </div>
 
           <!-- Preset Selector -->
-          <div class="grid grid-cols-3 gap-1.5 mb-3 text-[10px] font-mono">
-            <button onclick="setPomodoroPreset(25, 5)" id="preset-25" class="py-1.5 bg-slatehud border border-ember text-ember font-bold">25 DK (+25 XP)</button>
-            <button onclick="setPomodoroPreset(50, 10)" id="preset-50" class="py-1.5 bg-obsidian border border-white/10 text-gray-400">50 DK (+55 XP)</button>
-            <button onclick="openCustomTimerPrompt()" id="preset-custom" class="py-1.5 bg-obsidian border border-white/10 text-gray-400">ÖZEL SÜRE</button>
-          </div>
-
-          <!-- Optional Quest Link -->
-          <div class="mb-3">
-            <label class="block text-[9px] font-mono text-gray-400 uppercase mb-1">BAĞLI GÜNLÜK GÖREV (OPSİYONEL)</label>
-            <select id="timer-linked-quest" class="w-full bg-obsidian border border-white/15 text-xs text-gray-200 px-2.5 py-1.5 font-mono focus:outline-none focus:border-ember">
-              <option value="">-- Serbest Odak Seansı --</option>
-            </select>
+          <div class="grid grid-cols-3 gap-1.5 mb-3 text-[11px] font-mono">
+            <button type="button" data-action="set-timer-preset" data-mins="25" id="preset-25" class="py-2 bg-slatehud border border-ember text-ember font-bold">25 DK (+30 XP)</button>
+            <button type="button" data-action="set-timer-preset" data-mins="45" id="preset-45" class="py-2 bg-obsidian border border-white/10 text-gray-400">45 DK (+55 XP)</button>
+            <button type="button" data-action="set-timer-preset" data-mins="60" id="preset-60" class="py-2 bg-obsidian border border-white/10 text-gray-400">60 DK (+80 XP)</button>
           </div>
 
           <!-- Circular SVG Gauge -->
           <div class="flex flex-col items-center justify-center my-3 relative">
             <svg class="w-48 h-48 -rotate-90" viewBox="0 0 160 160">
-              <circle cx="80" cy="80" r="68" stroke="rgba(255,255,255,0.07)" stroke-width="8" fill="none" />
-              <circle id="timer-progress-ring" cx="80" cy="80" r="68" stroke="#FF4D1D" stroke-width="8" fill="none"
-                stroke-dasharray="427.25" stroke-dashoffset="0" stroke-linecap="butt" class="transition-all duration-500" />
+              <circle cx="80" cy="80" r="68" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="none" />
+              <circle id="timer-progress-ring" cx="80" cy="80" r="68" stroke="#FF5500" stroke-width="8" fill="none"
+                stroke-dasharray="427.25" stroke-dashoffset="0" stroke-linecap="butt" class="transition-all duration-300" />
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span id="timer-phase-label" class="text-[9px] font-mono tracking-widest text-ember uppercase">ODAK PROTOKOLÜ</span>
+              <span class="text-[10px] font-mono tracking-widest text-ember uppercase">ODAK PROTOKOLÜ</span>
               <span id="timer-display" class="font-mono font-extrabold text-3xl text-white tracking-tight my-0.5">25:00</span>
-              <span id="timer-reward-preview" class="text-[10px] font-mono text-gray-400">+25 XP / +3 ODAK</span>
+              <span id="timer-reward-preview" class="text-[11px] font-mono text-gray-400">+30 XP / +3 FOC</span>
             </div>
           </div>
 
           <!-- Timer Action Buttons -->
           <div class="grid grid-cols-3 gap-2 mt-3">
-            <button onclick="startOrPauseTimer()" id="btn-timer-start" class="col-span-2 py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-hud font-bold text-xs tracking-wider uppercase ember-glow transition">
+            <button type="button" data-action="toggle-timer" id="btn-timer-start" class="col-span-2 py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-display font-bold text-xs tracking-wider uppercase ember-glow transition">
               BAŞLAT
             </button>
-            <button onclick="resetTimer()" class="py-2.5 hud-cut-sm bg-slatehud border border-white/15 text-gray-300 font-hud font-bold text-xs tracking-wider uppercase">
+            <button type="button" data-action="reset-timer" class="py-2.5 hud-cut-sm bg-slatehud border border-white/15 text-gray-300 font-display font-bold text-xs tracking-wider uppercase">
               SIFIRLA
             </button>
           </div>
@@ -412,28 +385,25 @@
         <!-- Focus Telemetry Summary -->
         <div class="hud-bracket p-3.5 grid grid-cols-2 gap-2.5 font-mono">
           <div class="bg-obsidian border border-white/10 p-2.5">
-            <div class="text-[9px] text-gray-400">TAMAMLANAN SEANS</div>
-            <div id="arena-sessions-count" class="font-hud font-bold text-lg text-white mt-0.5">0 SEANS</div>
+            <div class="text-[10px] text-gray-400">TAMAMLANAN SEANS</div>
+            <div id="arena-sessions-count" class="font-display font-bold text-base text-white mt-0.5">0 SEANS</div>
           </div>
           <div class="bg-obsidian border border-white/10 p-2.5">
-            <div class="text-[9px] text-gray-400">TOPLAM ODAK SÜRESİ</div>
-            <div id="arena-total-mins" class="font-hud font-bold text-lg text-ember mt-0.5">0 DK</div>
+            <div class="text-[10px] text-gray-400">TOPLAM ODAK SÜRESİ</div>
+            <div id="arena-total-mins" class="font-display font-bold text-base text-ember mt-0.5">0 DK</div>
           </div>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 3: JOURNAL / GÜNLÜK KAYIT & İMZA ALIŞKANLIK           -->
-      <!-- ========================================================= -->
+      <!-- TAB 3: GÜNLÜK (DAILY HUNTER LOG & SIGNATURE HABIT) -->
       <section id="tab-journal" class="hidden space-y-4">
-
-        <!-- Automatic Signature Habit ("İmza Alışkanlığın") -->
+        <!-- Automatic Signature Habit -->
         <div class="hud-bracket p-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span class="text-[9px] font-mono text-ember uppercase tracking-wider">İMZA ALIŞKANLIĞIN (OTOMATİK)</span>
-              <h3 id="signature-habit-title" class="font-hud font-bold text-sm text-white mt-0.5">Henüz mühürlenen görev yok</h3>
-              <p id="signature-habit-meta" class="text-[10px] font-mono text-gray-400 mt-0.5">En çok tamamladığın görev otomatik burada sabitlenir.</p>
+              <span class="text-[10px] font-mono text-ember uppercase tracking-wider">İMZA ALIŞKANLIĞIN (OTOMATİK)</span>
+              <h3 id="signature-habit-title" class="font-display font-bold text-sm text-white mt-0.5">Henüz mühürlenen görev yok</h3>
+              <p id="signature-habit-meta" class="text-[11px] font-mono text-gray-400 mt-0.5">En çok tamamladığın görev otomatik burada sabitlenir.</p>
             </div>
             <div class="w-10 h-10 hud-cut-sm bg-ember/15 border border-ember/40 flex items-center justify-center shrink-0">
               <svg class="w-5 h-5 text-ember" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -443,38 +413,33 @@
           </div>
         </div>
 
-        <!-- Daily Journal Log -->
+        <!-- Daily Journal Form -->
         <div class="hud-bracket p-3.5 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="font-hud font-bold text-xs tracking-wider uppercase text-white">GÜNLÜK SİSTEM KAYDI</h3>
-              <p class="text-[10px] font-mono text-gray-400">Günde 1 kez kayıt +15 XP & +2 ZİHİN kazandırır</p>
+              <h3 class="font-display font-bold text-xs tracking-wider uppercase text-white">GÜNLÜK AVCI RAPORU</h3>
+              <p class="text-[11px] font-mono text-gray-400">Günde 1 kez kayıt +15 XP & +2 INT kazandırır</p>
             </div>
-            <span id="journal-day-tag" class="text-[10px] font-mono text-ember font-bold">GÜN 1</span>
+            <span id="journal-day-tag" class="text-[11px] font-mono text-ember font-bold">GÜN 1</span>
           </div>
 
-          <!-- 1-5 Energy Reactor Selector -->
           <div>
-            <div class="text-[9px] font-mono text-gray-400 uppercase mb-1">ENERJİ & İRADE SEVİYESİ (1 - 5)</div>
+            <div class="text-[10px] font-mono text-gray-400 uppercase mb-1">ENERJİ & İRADE SEVİYESİ (1 - 5)</div>
             <div class="grid grid-cols-5 gap-1.5" id="energy-selector"></div>
           </div>
 
-          <textarea id="journal-input" rows="3" placeholder="Bugünkü disiplin raporunu, zorlandığın anları ve yarının stratejisini kaydet..." class="w-full bg-obsidian border border-white/15 p-2.5 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-ember"></textarea>
+          <textarea id="journal-input" rows="3" placeholder="Bugünkü zaferlerini, zorlandığın anları ve yarının stratejisini kaydet..." class="w-full bg-obsidian border border-white/15 p-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-ember"></textarea>
 
-          <button onclick="saveJournalEntry()" class="w-full py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-hud font-bold text-xs tracking-wider uppercase ember-glow transition">
+          <button type="button" data-action="save-journal" class="w-full py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-display font-bold text-xs tracking-wider uppercase ember-glow transition">
             GÜNLÜĞÜ MÜHÜRLE
           </button>
 
-          <!-- Past Journal Archive -->
-          <div id="journal-history" class="space-y-2 pt-2 border-t border-white/10 max-h-60 overflow-y-auto"></div>
+          <div id="journal-history" class="space-y-2 pt-2 border-t border-white/10 max-h-64 overflow-y-auto"></div>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- TAB 4: PROFILE / AVCI PROFİLİ, 5 STAT, 50 BAŞARIM & YEDEK -->
-      <!-- ========================================================= -->
+      <!-- TAB 4: AVCI (5 ANIME PORTRAITS, 5 RPG STATS, HARD MODE, BACKUP) -->
       <section id="tab-profile" class="hidden space-y-4">
-
         <!-- Hunter ID Card -->
         <div class="hud-bracket p-4">
           <div class="flex items-center gap-3.5">
@@ -483,93 +448,64 @@
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="text-[9px] font-mono px-1.5 py-0.5 bg-ember/20 text-ember border border-ember/40">孤高 HUNTER</span>
-                <span id="profile-rank-pill" class="text-[9px] font-mono font-bold text-ember uppercase">E-RANK</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-ember/20 text-ember border border-ember/40">孤高 HUNTER</span>
+                <span id="profile-rank-pill" class="text-[10px] font-mono font-bold text-ember uppercase">E-RANK</span>
               </div>
               <div class="mt-1">
-                <input id="profile-name-input" type="text" maxlength="18" onchange="updateHunterName(this.value)" class="bg-transparent border-b border-white/20 focus:border-ember font-hud font-bold text-lg text-white w-full focus:outline-none" value="GÖLGE AVCI" />
+                <input id="profile-name-input" type="text" maxlength="18" class="bg-transparent border-b border-white/20 focus:border-ember font-display font-bold text-base text-white w-full focus:outline-none" value="GÖLGE AVCI" />
               </div>
-              <div class="text-[10px] font-mono text-gray-400 mt-1">
+              <div class="text-[11px] font-mono text-gray-400 mt-1">
                 Seviye <span id="profile-level-text" class="text-white font-bold">1</span> • <span id="profile-next-rank-text" class="text-gray-300">D-Rank: 500 XP</span>
               </div>
             </div>
           </div>
 
-          <!-- 5 Custom Illustrated Anime Avatars Selector -->
+          <!-- 5 Anime Portraits Selector -->
           <div class="mt-4 pt-3 border-t border-white/10">
-            <div class="text-[9px] font-mono text-gray-400 uppercase mb-2">AVCI PORTRE SEÇİMİ (5 ÖZEL ANİME KARAKTERİ)</div>
+            <div class="text-[10px] font-mono text-gray-400 uppercase mb-2">AVCI PORTRE SEÇİMİ (5 ÖZEL ANİME KARAKTERİ)</div>
             <div id="avatar-selector-grid" class="grid grid-cols-5 gap-2"></div>
           </div>
         </div>
 
-        <!-- 5 RPG Stats Breakdown (SVG Radar + Stat Bars) -->
+        <!-- 5 RPG Stats Breakdown -->
         <div class="hud-bracket p-4">
           <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
             <div>
-              <span class="text-[9px] font-mono text-ember uppercase tracking-widest">覚醒 AVCI YETENEK MATRİSİ</span>
-              <h3 class="font-hud font-bold text-sm text-white uppercase mt-0.5">5 TEMEL RPG STATI</h3>
+              <span class="text-[10px] font-mono text-ember uppercase tracking-widest">覚醒 AVCI YETENEK MATRİSİ</span>
+              <h3 class="font-display font-bold text-xs text-white uppercase mt-0.5">5 TEMEL RPG STATI (STR / INT / DIS / VIT / FOC)</h3>
             </div>
-            <span class="font-hud font-bold text-base text-ember">孤</span>
+            <span class="font-hud font-bold text-lg text-ember">孤</span>
           </div>
-
-          <!-- SVG Pentagon Radar Chart -->
-          <div class="flex justify-center my-2">
-            <svg id="stats-radar-svg" class="w-48 h-48" viewBox="0 0 200 200"></svg>
-          </div>
-
-          <!-- 5 Stats Progress Bars -->
-          <div id="profile-stats-bars" class="space-y-2.5 mt-2"></div>
+          <div id="profile-stats-bars" class="space-y-2.5"></div>
         </div>
 
         <!-- Hard Mode Toggle Card -->
         <div class="hud-bracket hud-bracket-crimson p-3.5">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="font-hud font-bold text-xs text-crimson uppercase tracking-wider">HARD MODE (ACIMASIZ PROTOKOL)</span>
-              </div>
-              <p class="text-[10px] text-gray-400 mt-1 leading-relaxed">
+              <span class="font-display font-bold text-xs text-crimson uppercase tracking-wider">HARD MODE (ACIMASIZ PROTOKOL)</span>
+              <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">
                 Aktif edildiğinde, günü bitirirken tamamlanmamış her günlük görevin <span class="text-crimson font-bold">%100 XP</span> değeri ceza olarak kesilir ve seri sıfırlanır.
               </p>
             </div>
-            <button onclick="toggleHardMode()" id="btn-hardmode-switch" class="w-12 h-6 bg-obsidian border border-white/20 p-0.5 transition shrink-0 relative">
+            <button type="button" data-action="toggle-hardmode" id="btn-hardmode-switch" class="w-12 h-6 bg-obsidian border border-white/20 p-0.5 transition shrink-0 relative">
               <span id="hardmode-knob" class="block w-4 h-4 bg-gray-500 transition-transform"></span>
             </button>
           </div>
         </div>
 
-        <!-- 50 Vector Achievements Grid -->
-        <div class="hud-bracket p-3.5">
-          <div class="flex items-center justify-between mb-2.5">
-            <div>
-              <h3 class="font-hud font-bold text-xs tracking-wider uppercase text-white">50 AVCI BAŞARIMI</h3>
-              <p class="text-[10px] font-mono text-gray-400">Açılan Rozetler: <span id="ach-unlocked-count" class="text-ember font-bold">0 / 50</span></p>
-            </div>
-          </div>
-          <div id="achievements-grid" class="grid grid-cols-5 gap-2"></div>
-        </div>
-
-        <!-- JSON Export / Import Backup Tools -->
+        <!-- JSON Backup & Reset -->
         <div class="hud-bracket p-3.5 space-y-2.5">
-          <h3 class="font-hud font-bold text-xs tracking-wider uppercase text-white">SİSTEM VERİ YEDEKLEME (JSON)</h3>
+          <h3 class="font-display font-bold text-xs tracking-wider uppercase text-white">SİSTEM VERİ YEDEKLEME (JSON)</h3>
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="downloadBackupJSON()" class="py-2 hud-cut-sm bg-slatehud border border-white/15 text-[10px] font-hud font-bold text-gray-200 uppercase">
-              DOSYA İNDİR (.JSON)
+            <button type="button" data-action="copy-backup" class="py-2 hud-cut-sm bg-slatehud border border-white/15 text-[11px] font-display font-bold text-gray-200 uppercase">
+              YEDEĞİ KOPYALA
             </button>
-            <button onclick="copyBackupJSON()" class="py-2 hud-cut-sm bg-slatehud border border-white/15 text-[10px] font-hud font-bold text-gray-200 uppercase">
-              PANOYA KOPYALA
+            <button type="button" data-action="open-import-modal" class="py-2 hud-cut-sm bg-slatehud border border-ember/40 text-[11px] font-display font-bold text-ember uppercase">
+              YEDEK YÜKLE
             </button>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="py-2 hud-cut-sm bg-slatehud border border-ember/40 text-[10px] font-hud font-bold text-ember uppercase text-center cursor-pointer">
-              DOSYADAN YÜKLE
-              <input type="file" accept=".json,application/json" onchange="importBackupFile(event)" class="hidden" />
-            </label>
-            <button onclick="openImportPasteModal()" class="py-2 hud-cut-sm bg-slatehud border border-ember/40 text-[10px] font-hud font-bold text-ember uppercase">
-              KOD YAPIŞTIR
-            </button>
-          </div>
-          <button onclick="confirmFullReset()" class="w-full py-1.5 text-[10px] font-mono text-crimson/80 hover:text-crimson uppercase">
+          <button type="button" data-action="confirm-reset" class="w-full py-1.5 text-[11px] font-mono text-crimson/85 hover:text-crimson uppercase">
             PROTOKOLÜ TAMAMEN SIFIRLA
           </button>
         </div>
@@ -577,39 +513,41 @@
 
     </main>
 
+    <!-- ========================================================= -->
     <!-- BOTTOM TACTICAL HUD NAVIGATION BAR (4 TABS - ZERO EMOJIS) -->
+    <!-- ========================================================= -->
     <nav class="fixed bottom-0 left-0 right-0 z-30 bg-void/95 backdrop-blur-md border-t border-ember/25" style="padding-bottom: var(--safe-bottom);">
       <div class="max-w-md mx-auto grid grid-cols-4">
-        <button onclick="switchTab('protocol')" id="nav-protocol" class="py-2.5 flex flex-col items-center gap-1 text-ember border-t-2 border-ember transition">
+        <button type="button" data-action="switch-tab" data-tab="protocol" id="nav-protocol" class="py-2.5 flex flex-col items-center gap-1 text-ember border-t-2 border-ember transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <path d="M9 11l3 3L22 4" />
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
           </svg>
-          <span class="text-[9px] font-hud font-bold tracking-wider uppercase">PROTOKOL</span>
+          <span class="text-[10px] font-display font-bold tracking-wider uppercase">PROTOKOL</span>
         </button>
 
-        <button onclick="switchTab('arena')" id="nav-arena" class="py-2.5 flex flex-col items-center gap-1 text-gray-500 border-t-2 border-transparent transition">
+        <button type="button" data-action="switch-tab" data-tab="arena" id="nav-arena" class="py-2.5 flex flex-col items-center gap-1 text-gray-500 border-t-2 border-transparent transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <circle cx="12" cy="12" r="9" />
             <polyline points="12 7 12 12 15 15" />
           </svg>
-          <span class="text-[9px] font-hud font-bold tracking-wider uppercase">ODAK</span>
+          <span class="text-[10px] font-display font-bold tracking-wider uppercase">ODAK</span>
         </button>
 
-        <button onclick="switchTab('journal')" id="nav-journal" class="py-2.5 flex flex-col items-center gap-1 text-gray-500 border-t-2 border-transparent transition">
+        <button type="button" data-action="switch-tab" data-tab="journal" id="nav-journal" class="py-2.5 flex flex-col items-center gap-1 text-gray-500 border-t-2 border-transparent transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
           </svg>
-          <span class="text-[9px] font-hud font-bold tracking-wider uppercase">GÜNLÜK</span>
+          <span class="text-[10px] font-display font-bold tracking-wider uppercase">GÜNLÜK</span>
         </button>
 
-        <button onclick="switchTab('profile')" id="nav-profile" class="py-2.5 flex flex-col items-center gap-1 text-gray-500 border-t-2 border-transparent transition">
+        <button type="button" data-action="switch-tab" data-tab="profile" id="nav-profile" class="py-2.5 flex flex-col items-center gap-1 text-gray-500 border-t-2 border-transparent transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
             <circle cx="12" cy="7" r="4" />
           </svg>
-          <span class="text-[9px] font-hud font-bold tracking-wider uppercase">AVCI</span>
+          <span class="text-[10px] font-display font-bold tracking-wider uppercase">AVCI</span>
         </button>
       </div>
     </nav>
@@ -618,18 +556,18 @@
   <!-- ========================================================= -->
   <!-- SOLO LEVELING "[ SİSTEM BİLDİRİMİ ]" HOLOGRAPHIC OVERLAY   -->
   <!-- ========================================================= -->
-  <div id="system-alert-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/82 backdrop-blur-sm p-4">
-    <div id="system-alert-box" class="w-full max-w-sm hud-bracket p-5 space-y-4 transform transition-all">
+  <div id="system-alert-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm hud-bracket p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-ember/30 pb-2">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 bg-ember animate-ping"></span>
           <span class="font-mono font-bold text-xs tracking-widest text-ember uppercase">[ SİSTEM BİLDİRİMİ ]</span>
         </div>
-        <span id="sys-alert-kanji" class="font-hud font-bold text-xs text-gray-400">覚醒</span>
+        <span id="sys-alert-kanji" class="font-hud font-bold text-sm text-gray-300">覚醒</span>
       </div>
       <div class="space-y-2">
-        <h3 id="sys-alert-title" class="font-hud font-bold text-lg text-white uppercase tracking-wide">BAŞLIK</h3>
-        <p id="sys-alert-body" class="text-xs text-gray-300 leading-relaxed font-sans"></p>
+        <h3 id="sys-alert-title" class="font-display font-bold text-base text-white uppercase tracking-wide">BAŞLIK</h3>
+        <div id="sys-alert-body" class="text-xs text-gray-300 leading-relaxed"></div>
       </div>
       <div id="sys-alert-actions" class="flex gap-2 pt-1"></div>
     </div>
@@ -641,8 +579,8 @@
   <div id="create-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-sm p-3">
     <div class="w-full max-w-md hud-bracket p-4 space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-        <h3 class="font-hud font-bold text-sm text-white tracking-wider uppercase">[ YENİ PROTOKOL KAYDI ]</h3>
-        <button onclick="closeCreateModal()" class="text-gray-400 hover:text-white p-1">
+        <h3 class="font-display font-bold text-xs text-white tracking-wider uppercase">[ YENİ PROTOKOL KAYDI ]</h3>
+        <button type="button" data-action="close-create-modal" class="text-gray-400 hover:text-white p-1.5">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
@@ -651,48 +589,43 @@
       </div>
 
       <!-- Record Type Switch: +XP Quest vs -XP Penalty -->
-      <div class="grid grid-cols-2 gap-1.5 bg-obsidian p-1 border border-white/10 font-hud font-bold text-xs">
-        <button onclick="setCreateType('positive')" id="ctype-pos" class="py-2 bg-ember text-white uppercase tracking-wider transition">+XP GÜNLÜK GÖREV</button>
-        <button onclick="setCreateType('penalty')" id="ctype-pen" class="py-2 text-gray-400 uppercase tracking-wider transition">-XP CEZA KARTI (罰)</button>
+      <div class="grid grid-cols-2 gap-1.5 bg-obsidian p-1 border border-white/10 font-display font-bold text-[11px]">
+        <button type="button" data-action="set-create-type" data-ctype="positive" id="ctype-pos" class="py-2 bg-ember text-white uppercase tracking-wider transition">+XP GÜNLÜK GÖREV</button>
+        <button type="button" data-action="set-create-type" data-ctype="penalty" id="ctype-pen" class="py-2 text-gray-400 uppercase tracking-wider transition">-XP CEZA KARTI (罰)</button>
       </div>
 
       <!-- Title Input -->
       <div>
         <label class="block text-[10px] font-mono text-gray-400 uppercase mb-1">GÖREV / YASAK ADI</label>
-        <input id="inp-quest-title" type="text" maxlength="48" placeholder="Örn: 100 Şınav Çek / Sosyal Medyaya Girme" class="w-full bg-obsidian border border-white/15 px-3 py-2 text-xs text-white focus:outline-none focus:border-ember" />
+        <input id="inp-quest-title" type="text" maxlength="48" placeholder="Örn: 100 Şınav Çek / Sosyal Medyaya Girme" class="w-full bg-obsidian border border-white/15 px-3 py-2 text-sm text-white focus:outline-none focus:border-ember" />
       </div>
 
       <!-- Positive Quest Fields -->
       <div id="fields-positive" class="space-y-3">
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[10px] font-mono text-gray-400 uppercase mb-1">RPG STAT KATEGORİSİ</label>
+            <label class="block text-[10px] font-mono text-gray-400 uppercase mb-1">RPG STATI</label>
             <select id="inp-quest-stat" class="w-full bg-obsidian border border-white/15 px-2.5 py-2 text-xs text-white focus:outline-none focus:border-ember">
-              <option value="GÜÇ">GÜÇ (Strength)</option>
-              <option value="ZİHİN">ZİHİN (Wisdom)</option>
-              <option value="DİSİPLİN">DİSİPLİN (Discipline)</option>
-              <option value="DAYANIKLILIK">DAYANIKLILIK (Endurance)</option>
-              <option value="ODAK">ODAK (Focus)</option>
+              <option value="STR">STR — Güç</option>
+              <option value="INT">INT — Zihin</option>
+              <option value="DIS">DIS — Disiplin</option>
+              <option value="VIT">VIT — Dayanıklılık</option>
+              <option value="FOC">FOC — Odak</option>
             </select>
           </div>
           <div>
-            <label class="block text-[10px] font-mono text-gray-400 uppercase mb-1">XP ÖDÜLÜ</label>
-            <select id="inp-quest-xp" class="w-full bg-obsidian border border-white/15 px-2.5 py-2 text-xs text-white focus:outline-none focus:border-ember">
-              <option value="15">Kolay (+15 XP)</option>
-              <option value="30" selected>Orta (+30 XP)</option>
-              <option value="50">Zor (+50 XP)</option>
-              <option value="80">S-Rank (+80 XP)</option>
-            </select>
+            <label class="block text-[10px] font-mono text-gray-400 uppercase mb-1">XP ÖDÜLÜ (10-250)</label>
+            <input id="inp-quest-xp" type="number" min="10" max="250" step="5" value="30" class="w-full bg-obsidian border border-white/15 px-2.5 py-2 text-xs font-mono text-white focus:outline-none focus:border-ember" />
           </div>
         </div>
 
-        <div class="flex items-center justify-between bg-obsidian border border-white/10 px-3 py-2">
+        <label for="inp-quest-oath" class="flex items-center justify-between bg-obsidian border border-white/10 px-3 py-2.5 cursor-pointer">
           <div>
-            <div class="font-hud font-bold text-xs text-ember uppercase">誓約 30 GÜNLÜK YEMİN MÜHRÜ</div>
-            <div class="text-[10px] text-gray-400">Bu görevi 30 gün boyunca silinemez ve düzenlenemez kilitle.</div>
+            <div class="font-display font-bold text-[11px] text-ember uppercase">誓約 30 GÜNLÜK YEMİN MÜHRÜ</div>
+            <div class="text-[11px] text-gray-400">Bu görevi 30 gün boyunca silinemez ve değiştirilemez kilitle.</div>
           </div>
-          <input id="inp-quest-oath" type="checkbox" class="w-4 h-4 accent-[#FF4D1D]" />
-        </div>
+          <input id="inp-quest-oath" type="checkbox" class="w-4 h-4 accent-[#FF5500]" />
+        </label>
       </div>
 
       <!-- Negative Penalty Card Fields -->
@@ -708,7 +641,7 @@
         </div>
       </div>
 
-      <button onclick="saveNewRecord()" id="btn-save-record" class="w-full py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-hud font-bold text-xs tracking-wider uppercase ember-glow transition">
+      <button type="button" data-action="save-new-record" id="btn-save-record" class="w-full py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-display font-bold text-xs tracking-wider uppercase ember-glow transition">
         PROTOKOLE EKLE
       </button>
     </div>
@@ -716,42 +649,69 @@
 
   <script>
     /* =========================================================================
-       1. DYNAMIC SVG FAVICON & APPLE-TOUCH-ICON WITH KANJI 孤
+       1. DYNAMIC SVG FAVICON & APPLE TOUCH ICON (KANJI SEAL 孤)
        ========================================================================= */
-    (function injectDynamicAppIcons() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#131722"/>
-            <stop offset="100%" stop-color="#06070A"/>
-          </linearGradient>
-          <linearGradient id="em" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FF4D1D"/>
-            <stop offset="100%" stop-color="#FF1E42"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" fill="url(#bg)"/>
-        <polygon points="56,24 456,24 488,56 488,456 456,488 56,488 24,456 24,56" fill="none" stroke="url(#em)" stroke-width="16"/>
-        <polygon points="84,56 428,56 456,84 456,428 428,456 84,456 56,428 56,84" fill="none" stroke="#8B5CF6" stroke-width="4" stroke-opacity="0.55"/>
-        <text x="256" y="336" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="250" fill="url(#em)">孤</text>
-      </svg>`;
-      const dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-      const fav = document.getElementById('dynamic-favicon');
-      const apple = document.getElementById('dynamic-apple-icon');
-      if (fav) fav.href = dataUri;
-      if (apple) apple.href = dataUri;
+    (function injectDynamicIcons() {
+      try {
+        const svgIcon = [
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">',
+          '<rect width="512" height="512" fill="#06070A"/>',
+          '<polygon points="48,20 464,20 492,48 492,464 464,492 48,492 20,464 20,48" fill="#131722" stroke="#FF5500" stroke-width="14"/>',
+          '<text x="256" y="335" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="250" fill="#FF5500">孤</text>',
+          '</svg>'
+        ].join("");
+        const uri = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+        const fav = document.getElementById("dynamic-favicon");
+        const appIcon = document.getElementById("dynamic-apple-icon");
+        if (fav) fav.href = uri;
+        if (appIcon) appIcon.href = uri;
+      } catch (e) {}
     })();
 
     /* =========================================================================
-       2. WEB AUDIO API SYNTHESIZER (ZERO EXTERNAL SOUND FILES)
+       2. SAFE STORAGE WRAPPER (WORKS IN SANDBOXED IFRAMES & IOS PWA)
+       ========================================================================= */
+    const STORAGE_KEY = "alone_protocol_system_v2";
+    let memoryFallbackStorage = null;
+
+    function safeReadStorage() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return memoryFallbackStorage ? JSON.parse(memoryFallbackStorage) : null;
+    }
+
+    function safeWriteStorage(dataObj) {
+      const serialized = JSON.stringify(dataObj);
+      memoryFallbackStorage = serialized;
+      try {
+        window.localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (e) {}
+    }
+
+    function safeRemoveStorage() {
+      memoryFallbackStorage = null;
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       3. WEB AUDIO API SYNTHESIZER (ZERO EXTERNAL AUDIO FILES)
        ========================================================================= */
     let audioCtx = null;
+
     function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (e) {}
       return audioCtx;
     }
 
@@ -759,104 +719,87 @@
       if (!state || !state.soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
-      const now = ctx.currentTime;
 
-      if (type === 'seal') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(880, now);
-        osc.frequency.exponentialRampToValueAtTime(1760, now + 0.14);
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.25);
-      } else if (type === 'oath') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(125, now);
-        osc.frequency.exponentialRampToValueAtTime(42, now + 0.45);
-        gain.gain.setValueAtTime(0.26, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.52);
-
-        const clank = ctx.createOscillator();
-        const cGain = ctx.createGain();
-        clank.type = 'square';
-        clank.frequency.setValueAtTime(520, now + 0.12);
-        clank.frequency.setValueAtTime(330, now + 0.2);
-        cGain.gain.setValueAtTime(0.14, now + 0.12);
-        cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-        clank.connect(cGain);
-        cGain.connect(ctx.destination);
-        clank.start(now + 0.12);
-        clank.stop(now + 0.36);
-      } else if (type === 'levelup') {
-        const notes = [440, 554.37, 659.25, 880, 1108.73];
-        notes.forEach((freq, idx) => {
+      try {
+        const now = ctx.currentTime;
+        if (type === "seal") {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'triangle';
-          const t = now + idx * 0.08;
-          osc.frequency.setValueAtTime(freq, t);
-          gain.gain.setValueAtTime(0.16, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1760, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.3);
-        });
-      } else if (type === 'penalty') {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(145, now);
-        osc.frequency.linearRampToValueAtTime(84, now + 0.36);
-        gain.gain.setValueAtTime(0.25, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.42);
-      }
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "oath") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(130, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.44);
+          gain.gain.setValueAtTime(0.26, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.5);
+        } else if (type === "levelup") {
+          const notes = [440, 554.37, 659.25, 880, 1108.73];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            const t = now + idx * 0.08;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.15, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.28);
+          });
+        } else if (type === "penalty") {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.linearRampToValueAtTime(82, now + 0.36);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        }
+      } catch (e) {}
     }
 
     /* =========================================================================
-       3. 5 ORIGINAL ILLUSTRATED SVG ANIME HUNTER PORTRAITS
+       4. 5 CUSTOM ILLUSTRATED SVG ANIME HUNTER PORTRAITS
        ========================================================================= */
     const ANIME_AVATARS = [
       {
         id: 0,
-        name: 'Gölge Hükümdarı',
+        name: "Gölge Hükümdarı",
         svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
-          <defs>
-            <radialGradient id="g0" cx="50%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#27130C"/><stop offset="100%" stop-color="#07080C"/>
-            </radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#g0)"/>
-          <path d="M18 96 L28 66 L50 74 L72 66 L82 96 Z" fill="#12151F" stroke="#FF4D1D" stroke-width="1.2"/>
+          <rect width="100" height="100" fill="#180D09"/>
+          <path d="M18 96 L28 66 L50 74 L72 66 L82 96 Z" fill="#12151F" stroke="#FF5500" stroke-width="1.3"/>
           <path d="M26 66 L36 56 L50 70 L64 56 L74 66" fill="#1C2233"/>
           <path d="M35 36 L35 52 L50 64 L65 52 L65 36 Z" fill="#E6C3A5"/>
           <path d="M28 44 L24 26 L36 30 L42 14 L50 25 L59 12 L64 28 L76 24 L72 44 L66 36 L50 40 L34 36 Z" fill="#0B0D12"/>
-          <polygon points="39,45 46,46 44,48 39,47" fill="#FF4D1D"/>
-          <polygon points="61,45 54,46 56,48 61,47" fill="#FF4D1D"/>
-          <circle cx="42.5" cy="46.5" r="1" fill="#FFF"/>
-          <circle cx="57.5" cy="46.5" r="1" fill="#FFF"/>
+          <polygon points="39,45 46,46 44,48 39,47" fill="#FF5500"/>
+          <polygon points="61,45 54,46 56,48 61,47" fill="#FF5500"/>
         </svg>`
       },
       {
         id: 1,
-        name: 'Kızıl Savaşçı',
+        name: "Kızıl Savaşçı",
         svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
           <rect width="100" height="100" fill="#160909"/>
-          <path d="M16 96 L26 68 L50 76 L74 68 L84 96 Z" fill="#2A1111" stroke="#FF1E42" stroke-width="1.3"/>
+          <path d="M16 96 L26 68 L50 76 L74 68 L84 96 Z" fill="#2A1111" stroke="#E11D48" stroke-width="1.3"/>
           <path d="M35 36 L36 53 L50 64 L64 53 L65 36 Z" fill="#DDA988"/>
           <line x1="56" y1="41" x2="62" y2="51" stroke="#991B1B" stroke-width="1.5"/>
           <path d="M25 42 L20 22 L38 26 L48 12 L58 24 L78 18 L73 42 L62 34 L48 37 L34 34 Z" fill="#7F1D1D"/>
@@ -866,38 +809,38 @@
       },
       {
         id: 2,
-        name: 'Siber Stratejist',
+        name: "Siber Stratejist",
         svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
           <rect width="100" height="100" fill="#09111E"/>
-          <path d="M20 96 L30 68 L70 68 L80 96 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+          <path d="M20 96 L30 68 L70 68 L80 96 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1.3"/>
           <path d="M36 36 L36 53 L50 63 L64 53 L64 36 Z" fill="#E8CEBA"/>
           <path d="M30 42 L28 22 L44 25 L52 15 L62 24 L73 22 L70 42 L58 34 L42 34 Z" fill="#CBD5E1"/>
           <rect x="35" y="42" width="30" height="7" fill="rgba(56,189,248,0.28)" stroke="#38BDF8" stroke-width="1.2"/>
-          <line x1="48" y1="45.5" x2="52" y2="45.5" stroke="#FF4D1D" stroke-width="1.5"/>
+          <line x1="48" y1="45.5" x2="52" y2="45.5" stroke="#FF5500" stroke-width="1.5"/>
         </svg>`
       },
       {
         id: 3,
-        name: 'Hayalet Suikastçı',
+        name: "Hayalet Suikastçı",
         svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
           <rect width="100" height="100" fill="#0C0814"/>
           <path d="M22 96 L24 38 Q50 10 76 38 L78 96 Z" fill="#171226" stroke="#8B5CF6" stroke-width="1.3"/>
           <path d="M36 40 L37 54 L50 63 L63 54 L64 40 Z" fill="#262038"/>
           <path d="M37 50 L50 54 L63 50 L62 56 L50 63 L38 56 Z" fill="#090710"/>
-          <polygon points="39,45 46,46 40,48" fill="#FF4D1D"/>
+          <polygon points="39,45 46,46 40,48" fill="#FF5500"/>
           <polygon points="61,45 54,46 60,48" fill="#A855F7"/>
         </svg>`
       },
       {
         id: 4,
-        name: 'Demir Öncü',
+        name: "Demir Öncü",
         svg: `<svg viewBox="0 0 100 100" class="w-full h-full">
           <rect width="100" height="100" fill="#111318"/>
           <path d="M16 96 L24 66 L50 74 L76 66 L84 96 Z" fill="#1F2937" stroke="#F59E0B" stroke-width="1.4"/>
           <path d="M35 36 L35 53 L50 64 L65 53 L65 36 Z" fill="#D6A887"/>
           <path d="M30 36 L32 20 L50 16 L68 20 L70 36 Z" fill="#18181B"/>
-          <rect x="33" y="33" width="34" height="5" fill="#374151" stroke="#FF4D1D" stroke-width="1"/>
-          <polygon points="50,33 53,35.5 50,38 47,35.5" fill="#FF4D1D"/>
+          <rect x="33" y="33" width="34" height="5" fill="#374151" stroke="#FF5500" stroke-width="1"/>
+          <polygon points="50,33 53,35.5 50,38 47,35.5" fill="#FF5500"/>
           <rect x="39" y="44" width="6" height="2.5" fill="#FBBF24"/>
           <rect x="55" y="44" width="6" height="2.5" fill="#FBBF24"/>
         </svg>`
@@ -905,143 +848,79 @@
     ];
 
     /* =========================================================================
-       4. HUNTER RANKS (E, D, C, B, A, S, MONARCH) & 50 ACHIEVEMENTS
+       5. RANKS, STATS & APPLICATION STATE (STARTS COMPLETELY EMPTY)
        ========================================================================= */
     const HUNTER_RANKS = [
-      { id: 'E', name: 'E-RANK', minXP: 0, color: '#94A3B8', frame: 'from-slate-500 to-slate-700' },
-      { id: 'D', name: 'D-RANK', minXP: 500, color: '#38BDF8', frame: 'from-sky-400 to-blue-700' },
-      { id: 'C', name: 'C-RANK', minXP: 1500, color: '#2DD4BF', frame: 'from-teal-400 to-emerald-700' },
-      { id: 'B', name: 'B-RANK', minXP: 3200, color: '#F59E0B', frame: 'from-amber-400 to-orange-700' },
-      { id: 'A', name: 'A-RANK', minXP: 6000, color: '#FF4D1D', frame: 'from-ember to-red-700' },
-      { id: 'S', name: 'S-RANK', minXP: 10500, color: '#FF1E42', frame: 'from-crimson via-ember to-amber-500' },
-      { id: 'M', name: 'MONARCH', minXP: 18000, color: '#A855F7', frame: 'from-purple-500 via-crimson to-ember' }
+      { id: "E", name: "E-RANK", minXP: 0, color: "#94A3B8", frame: "from-slate-500 to-slate-700" },
+      { id: "D", name: "D-RANK", minXP: 500, color: "#38BDF8", frame: "from-sky-400 to-blue-700" },
+      { id: "C", name: "C-RANK", minXP: 1500, color: "#2DD4BF", frame: "from-teal-400 to-emerald-700" },
+      { id: "B", name: "B-RANK", minXP: 3200, color: "#F59E0B", frame: "from-amber-400 to-orange-700" },
+      { id: "A", name: "A-RANK", minXP: 6000, color: "#FF5500", frame: "from-ember to-red-700" },
+      { id: "S", name: "S-RANK", minXP: 10500, color: "#E11D48", frame: "from-crimson via-ember to-amber-500" },
+      { id: "M", name: "MONARCH", minXP: 18000, color: "#A855F7", frame: "from-purple-500 via-crimson to-ember" }
     ];
 
-    const STAT_KEYS = ['GÜÇ', 'ZİHİN', 'DİSİPLİN', 'DAYANIKLILIK', 'ODAK'];
-
-    const ACHIEVEMENTS = (() => {
-      const base = [
-        { id: 'a1', title: 'İlk Mühür', desc: 'İlk günlük görevini tamamladın.', check: s => s.totalQuestsCompleted >= 1 },
-        { id: 'a2', title: 'Yemin Bekçisi', desc: '30 Günlük Yemin Mührü bastın.', check: s => s.oathSignedCount >= 1 },
-        { id: 'a3', title: '3 Günlük Kıvılcım', desc: '3 gün kesintisiz seri yakaladın.', check: s => s.bestStreak >= 3 },
-        { id: 'a4', title: '7 Günlük Ateş', desc: '7 günlük kesintisiz disiplin.', check: s => s.bestStreak >= 7 },
-        { id: 'a5', title: '14 Günlük Çelik', desc: '14 gün boyunca hiç bozmadın.', check: s => s.bestStreak >= 14 },
-        { id: 'a6', title: '21 Günlük Eşik', desc: '21 günlük alışkanlık barajı aşıldı.', check: s => s.bestStreak >= 21 },
-        { id: 'a7', title: '30 Günlük İrade', desc: 'Tam 30 günlük kesintisiz seri.', check: s => s.bestStreak >= 30 },
-        { id: 'a8', title: '45 Günlük Usta', desc: '45 günlük sarsılmaz protokol.', check: s => s.bestStreak >= 45 },
-        { id: 'a9', title: '66 Gün: Alone Protocol', desc: '66 günlük yolculuğu tamamladın.', check: s => s.currentDay >= 66 },
-        { id: 'a10', title: 'Acımasız Yol', desc: 'Hard Mode aktif edildi.', check: s => s.hardMode === true },
-        { id: 'a11', title: 'Odak Kıvılcımı', desc: 'İlk Pomodoro seansını bitirdin.', check: s => s.pomodoroCount >= 1 },
-        { id: 'a12', title: 'Derin Zihin (10x)', desc: '10 Pomodoro seansı tamamladın.', check: s => s.pomodoroCount >= 10 },
-        { id: 'a13', title: 'Zaman Lordu (30x)', desc: '30 Pomodoro seansı tamamladın.', check: s => s.pomodoroCount >= 30 },
-        { id: 'a14', title: 'Günlük Kâtibi', desc: 'İlk günlük kaydını mühürledin.', check: s => Object.keys(s.journals || {}).length >= 1 },
-        { id: 'a15', title: '7 Günlük Kronik', desc: '7 farklı günde günlük tuttun.', check: s => Object.keys(s.journals || {}).length >= 7 },
-        { id: 'a16', title: 'Dürüst Bedel', desc: 'İlk kez bir ceza kartı uyguladın.', check: s => s.penaltyTriggeredCount >= 1 },
-        { id: 'a17', title: 'Borçtan Dönüş', desc: 'Eksi XP borcundan tekrar artıya geçtin.', check: s => s.recoveredFromDebt === true },
-        { id: 'a18', title: 'D-Rank Avcı', desc: 'D-Rank rütbesine yükseldin.', check: s => s.totalXP >= 500 },
-        { id: 'a19', title: 'C-Rank Avcı', desc: 'C-Rank rütbesine yükseldin.', check: s => s.totalXP >= 1500 },
-        { id: 'a20', title: 'B-Rank Avcı', desc: 'B-Rank rütbesine yükseldin.', check: s => s.totalXP >= 3200 }
-      ];
-      const extra = [
-        { title: 'A-Rank Avcı', desc: 'A-Rank rütbesine yükseldin.', check: s => s.totalXP >= 6000 },
-        { title: 'S-Rank Avcı', desc: 'S-Rank rütbesine yükseldin.', check: s => s.totalXP >= 10500 },
-        { title: 'Gölge Hükümdarı', desc: 'MONARCH rütbesine ulaştın.', check: s => s.totalXP >= 18000 },
-        { title: '10 Görev Mührü', desc: 'Toplam 10 görev tamamlandı.', check: s => s.totalQuestsCompleted >= 10 },
-        { title: '25 Görev Mührü', desc: 'Toplam 25 görev tamamlandı.', check: s => s.totalQuestsCompleted >= 25 },
-        { title: '50 Görev Mührü', desc: 'Toplam 50 görev tamamlandı.', check: s => s.totalQuestsCompleted >= 50 },
-        { title: '100 Görev Mührü', desc: 'Toplam 100 görev tamamlandı.', check: s => s.totalQuestsCompleted >= 100 },
-        { title: '200 Görev Mührü', desc: 'Toplam 200 görev tamamlandı.', check: s => s.totalQuestsCompleted >= 200 },
-        { title: 'Seviye 5', desc: 'Seviye 5\'e ulaştın.', check: s => getLevelInfo(s.totalXP).level >= 5 },
-        { title: 'Seviye 10', desc: 'Seviye 10\'a ulaştın.', check: s => getLevelInfo(s.totalXP).level >= 10 },
-        { title: 'Seviye 20', desc: 'Seviye 20\'ye ulaştın.', check: s => getLevelInfo(s.totalXP).level >= 20 },
-        { title: 'Seviye 35', desc: 'Seviye 35\'e ulaştın.', check: s => getLevelInfo(s.totalXP).level >= 35 },
-        { title: 'Seviye 50', desc: 'Seviye 50\'ye ulaştın.', check: s => getLevelInfo(s.totalXP).level >= 50 },
-        { title: 'Seviye 66', desc: 'Seviye 66 zirvesine ulaştın.', check: s => getLevelInfo(s.totalXP).level >= 66 },
-        { title: 'GÜÇ 30', desc: 'GÜÇ statı 30\'a ulaştı.', check: s => (s.stats['GÜÇ'] || 0) >= 30 },
-        { title: 'ZİHİN 30', desc: 'ZİHİN statı 30\'a ulaştı.', check: s => (s.stats['ZİHİN'] || 0) >= 30 },
-        { title: 'DİSİPLİN 30', desc: 'DİSİPLİN statı 30\'a ulaştı.', check: s => (s.stats['DİSİPLİN'] || 0) >= 30 },
-        { title: 'DAYANIKLILIK 30', desc: 'DAYANIKLILIK statı 30\'a ulaştı.', check: s => (s.stats['DAYANIKLILIK'] || 0) >= 30 },
-        { title: 'ODAK 30', desc: 'ODAK statı 30\'a ulaştı.', check: s => (s.stats['ODAK'] || 0) >= 30 },
-        { title: 'GÜÇ 75', desc: 'GÜÇ statı 75\'e ulaştı.', check: s => (s.stats['GÜÇ'] || 0) >= 75 },
-        { title: 'ZİHİN 75', desc: 'ZİHİN statı 75\'e ulaştı.', check: s => (s.stats['ZİHİN'] || 0) >= 75 },
-        { title: 'DİSİPLİN 75', desc: 'DİSİPLİN statı 75\'e ulaştı.', check: s => (s.stats['DİSİPLİN'] || 0) >= 75 },
-        { title: 'DAYANIKLILIK 75', desc: 'DAYANIKLILIK statı 75\'e ulaştı.', check: s => (s.stats['DAYANIKLILIK'] || 0) >= 75 },
-        { title: 'ODAK 75', desc: 'ODAK statı 75\'e ulaştı.', check: s => (s.stats['ODAK'] || 0) >= 75 },
-        { title: '3 Yemin Mührü', desc: '3 kez yemin mührü bastın.', check: s => s.oathSignedCount >= 3 },
-        { title: '100 Dakika Odak', desc: 'Toplam 100 dakika odaklandın.', check: s => s.totalFocusMinutes >= 100 },
-        { title: '500 Dakika Odak', desc: 'Toplam 500 dakika odaklandın.', check: s => s.totalFocusMinutes >= 500 },
-        { title: '1.000 Dakika Odak', desc: 'Toplam 1.000 dakika odaklandın.', check: s => s.totalFocusMinutes >= 1000 },
-        { title: '15 Günlük Günlük', desc: '15 farklı günde günlük tuttun.', check: s => Object.keys(s.journals || {}).length >= 15 },
-        { title: 'Yalnız Kurt (孤高)', desc: '5.000 XP barajını aştın.', check: s => s.totalXP >= 5000 }
-      ];
-      extra.forEach((item, i) => base.push({ id: `ach_${i + 21}`, ...item }));
-      return base;
-    })();
-
-    /* =========================================================================
-       5. STATE & LOCALSTORAGE PERSISTENCE
-       ========================================================================= */
-    const STORAGE_KEY = 'alone_protocol_66_v1';
+    const STAT_DEFS = [
+      { key: "STR", label: "STR — GÜÇ" },
+      { key: "INT", label: "INT — ZİHİN" },
+      { key: "DIS", label: "DIS — DİSİPLİN" },
+      { key: "VIT", label: "VIT — DAYANIKLILIK" },
+      { key: "FOC", label: "FOC — ODAK" }
+    ];
 
     const DEFAULT_STATE = {
-      hunterName: 'GÖLGE AVCI',
+      hunterName: "GÖLGE AVCI",
       avatarId: 0,
       soundEnabled: true,
       currentDay: 1,
       totalXP: 0,
-      wasInDebt: false,
-      recoveredFromDebt: false,
       streak: 0,
       bestStreak: 0,
       hardMode: false,
       globalOathUntil: null,
-      oathSignedCount: 0,
-      quests: [],     // { id, title, stat, xp, oathUntil, completedTotal }
-      penalties: [],  // { id, title, penaltyXP, oathUntil }
-      dayLogs: {},    // { [day]: { completedQuestIds: [], netXP: 0 } }
-      journals: {},   // { [day]: { text, energy } }
-      stats: { 'GÜÇ': 10, 'ZİHİN': 10, 'DİSİPLİN': 10, 'DAYANIKLILIK': 10, 'ODAK': 10 },
-      totalQuestsCompleted: 0,
+      quests: [],
+      penalties: [],
+      dayLogs: {},
+      journals: {},
+      stats: { STR: 10, INT: 10, DIS: 10, VIT: 10, FOC: 10 },
       pomodoroCount: 0,
-      totalFocusMinutes: 0,
-      penaltyTriggeredCount: 0,
-      unlockedAchievements: []
+      totalFocusMinutes: 0
     };
 
     let state = loadState();
-    let activeTab = 'protocol';
-    let questFilter = 'active';
+    let activeTab = "protocol";
+    let questFilter = "active";
     let selectedHeatmapDay = state.currentDay;
-    let createRecordType = 'positive';
+    let createRecordType = "positive";
     let selectedEnergyLevel = 3;
+    let pendingConfirmAction = null;
 
-    // Pomodoro Timer State
+    // Focus Timer State
     let pomoMinutes = 25;
     let timerSeconds = 25 * 60;
     let timerRunning = false;
     let timerInterval = null;
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        const parsed = JSON.parse(raw);
-        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
-      } catch (e) {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
-      }
+      const saved = safeReadStorage();
+      if (!saved) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return {
+        ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+        ...saved,
+        stats: { ...DEFAULT_STATE.stats, ...(saved.stats || {}) }
+      };
     }
 
     function saveState() {
-      checkAchievements();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      safeWriteStorage(state);
     }
 
-    function getDayLog(day = state.currentDay) {
-      if (!state.dayLogs[day]) {
-        state.dayLogs[day] = { completedQuestIds: [], netXP: 0 };
+    function getDayLog(day) {
+      const d = day || state.currentDay;
+      if (!state.dayLogs[d]) {
+        state.dayLogs[d] = { completedQuestIds: [], netXP: 0 };
       }
-      return state.dayLogs[day];
+      return state.dayLogs[d];
     }
 
     /* =========================================================================
@@ -1049,12 +928,12 @@
        ========================================================================= */
     function xpRequiredForLevel(lvl) {
       if (lvl <= 1) return 0;
-      return Math.round(120 * Math.pow(lvl - 1, 1.28));
+      return Math.round(150 * Math.pow(lvl - 1, 1.25));
     }
 
     function getLevelInfo(xp) {
       if (xp < 0) {
-        return { level: 1, currentInLevel: 0, neededForNext: 120, pct: 0, isDebt: true };
+        return { level: 1, currentInLevel: 0, neededForNext: 150, pct: 0, isDebt: true };
       }
       let lvl = 1;
       while (lvl < 99 && xp >= xpRequiredForLevel(lvl + 1)) {
@@ -1097,37 +976,31 @@
       const log = getDayLog(state.currentDay);
       log.netXP = (log.netXP || 0) + delta;
 
-      if (state.totalXP < 0) {
-        state.wasInDebt = true;
-      } else if (state.wasInDebt && state.totalXP >= 0) {
-        state.recoveredFromDebt = true;
-      }
-
       const newLevel = getLevelInfo(state.totalXP).level;
       const newRank = getRankInfo(state.totalXP).current;
 
       if (delta < 0) {
         triggerPenaltyVisualGlitch();
-        playSFX('penalty');
+        playSFX("penalty");
       }
 
       if (newLevel > prevLevel) {
-        playSFX('levelup');
+        playSFX("levelup");
         showSystemAlert(
-          'SEVİYE YÜKSELDİ',
-          '覚醒',
+          "SEVİYE YÜKSELDİ",
+          "覚醒",
           `Uyanış ilerlemesi kaydedildi. Yeni rütbe seviyen: <span class="text-ember font-bold">SEVİYE ${newLevel}</span>.`
         );
       } else if (newLevel < prevLevel) {
         showSystemAlert(
-          'SEVİYE DÜŞÜŞÜ',
-          '罰',
+          "SEVİYE DÜŞÜŞÜ",
+          "罰",
           `XP kaybı nedeniyle <span class="text-crimson font-bold">SEVİYE ${newLevel}</span> seviyesine geriledin. Sıfır tampon kuralı aktif!`
         );
       } else if (newRank.id !== prevRank && delta < 0) {
         showSystemAlert(
-          'AVCI RÜTBESİ DÜŞTÜ',
-          '罰',
+          "AVCI RÜTBESİ DÜŞTÜ",
+          "罰",
           `XP eşiğinin altına düştüğün için <span class="text-crimson font-bold">${newRank.name}</span> sınıfına geriledin.`
         );
       }
@@ -1136,59 +1009,72 @@
     /* =========================================================================
        7. "[ SİSTEM BİLDİRİMİ ]" MODAL & GLITCH FEEDBACK
        ========================================================================= */
-    function showSystemAlert(title, kanji, bodyHTML, buttons = null) {
-      const overlay = document.getElementById('system-alert-overlay');
-      document.getElementById('sys-alert-title').textContent = title;
-      document.getElementById('sys-alert-kanji').textContent = kanji;
-      document.getElementById('sys-alert-body').innerHTML = bodyHTML;
+    function showSystemAlert(title, kanji, bodyHTML, confirmLabel, confirmBtnClass, onConfirmCallback) {
+      const overlay = document.getElementById("system-alert-overlay");
+      document.getElementById("sys-alert-title").textContent = title;
+      document.getElementById("sys-alert-kanji").textContent = kanji;
+      document.getElementById("sys-alert-body").innerHTML = bodyHTML;
 
-      const actionsEl = document.getElementById('sys-alert-actions');
-      actionsEl.innerHTML = '';
-      if (!buttons) {
-        const btn = document.createElement('button');
-        btn.className = 'w-full py-2 hud-cut-sm bg-ember text-white font-hud font-bold text-xs uppercase tracking-wider';
-        btn.textContent = 'ONAYLA';
-        btn.onclick = closeSystemAlert;
-        actionsEl.appendChild(btn);
+      const actionsEl = document.getElementById("sys-alert-actions");
+      actionsEl.innerHTML = "";
+      pendingConfirmAction = onConfirmCallback || null;
+
+      if (!onConfirmCallback) {
+        const okBtn = document.createElement("button");
+        okBtn.type = "button";
+        okBtn.setAttribute("data-action", "close-system-alert");
+        okBtn.className = "w-full py-2.5 hud-cut-sm bg-ember text-white font-display font-bold text-xs uppercase tracking-wider";
+        okBtn.textContent = "ONAYLA";
+        actionsEl.appendChild(okBtn);
       } else {
-        buttons.forEach(b => {
-          const btn = document.createElement('button');
-          btn.className = b.className;
-          btn.textContent = b.label;
-          btn.onclick = () => {
-            closeSystemAlert();
-            if (b.onClick) b.onClick();
-          };
-          actionsEl.appendChild(btn);
-        });
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.setAttribute("data-action", "close-system-alert");
+        cancelBtn.className = "flex-1 py-2.5 hud-cut-sm bg-slatehud text-gray-300 font-display font-bold text-xs uppercase";
+        cancelBtn.textContent = "VAZGEÇ";
+
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.setAttribute("data-action", "confirm-system-alert");
+        confirmBtn.className = confirmBtnClass || "flex-1 py-2.5 hud-cut-sm bg-ember text-white font-display font-bold text-xs uppercase ember-glow";
+        confirmBtn.textContent = confirmLabel || "ONAYLA";
+
+        actionsEl.appendChild(cancelBtn);
+        actionsEl.appendChild(confirmBtn);
       }
 
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
     }
 
     function closeSystemAlert() {
-      const overlay = document.getElementById('system-alert-overlay');
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
+      const overlay = document.getElementById("system-alert-overlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+      pendingConfirmAction = null;
     }
 
     function triggerPenaltyVisualGlitch() {
-      const shell = document.getElementById('app-shell');
-      shell.classList.remove('penalty-shake');
+      const shell = document.getElementById("app-shell");
+      const flash = document.getElementById("penalty-flash");
+      shell.classList.remove("penalty-shake");
       void shell.offsetWidth;
-      shell.classList.add('penalty-shake');
+      shell.classList.add("penalty-shake");
+      flash.style.opacity = "1";
+      setTimeout(() => {
+        flash.style.opacity = "0";
+      }, 280);
     }
 
     /* =========================================================================
        8. QUESTS, 30-DAY OATH LOCK (誓約) & PENALTY CARDS (罰)
        ========================================================================= */
     function isGlobalOathLocked() {
-      return state.globalOathUntil && Date.now() < state.globalOathUntil;
+      return Boolean(state.globalOathUntil && Date.now() < state.globalOathUntil);
     }
 
     function isItemOathLocked(item) {
-      return isGlobalOathLocked() || (item.oathUntil && Date.now() < item.oathUntil);
+      return isGlobalOathLocked() || Boolean(item.oathUntil && Date.now() < item.oathUntil);
     }
 
     function formatRemainingDays(untilTs) {
@@ -1198,136 +1084,129 @@
       return `${d}G ${h}S`;
     }
 
-    function openGlobalOathModal() {
+    function handleGlobalOath() {
       if (state.quests.length === 0 && state.penalties.length === 0) {
         showSystemAlert(
-          'BOŞ PROTOKOL UYARISI',
-          '孤高',
-          '30 günlük yemin mührünü basmadan önce en az 1 adet görev veya ceza kartı oluşturmalısın.'
+          "BOŞ PROTOKOL UYARISI",
+          "孤高",
+          "30 günlük yemin mührünü basmadan önce en az 1 adet görev veya ceza kartı oluşturmalısın."
         );
         return;
       }
       showSystemAlert(
-        '30 GÜNLÜK YEMİN MÜHRÜ',
-        '誓約',
-        'Bu mührü onayladığında mevcut tüm görevlerin ve ceza kartların <span class="text-ember font-bold">30 GÜN BOYUNCA</span> silinemez ve değiştirilemez. Kendine söz veriyor musun?',
-        [
-          { label: 'VAZGEÇ', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-          {
-            label: 'SÖZ VERİYORUM',
-            className: 'flex-1 py-2 hud-cut-sm bg-ember text-white font-hud font-bold text-xs uppercase ember-glow',
-            onClick: () => {
-              const until = Date.now() + 30 * 24 * 60 * 60 * 1000;
-              state.globalOathUntil = until;
-              state.quests.forEach(q => { if (!q.oathUntil) q.oathUntil = until; });
-              state.penalties.forEach(p => { if (!p.oathUntil) p.oathUntil = until; });
-              state.oathSignedCount += 1;
-              playSFX('oath');
-              saveState();
-              renderAll();
-            }
-          }
-        ]
+        "30 GÜNLÜK YEMİN MÜHRÜ",
+        "誓約",
+        "Bu mührü onayladığında mevcut tüm görevlerin ve ceza kartların <span class=\"text-ember font-bold\">30 GÜN BOYUNCA</span> silinemez ve değiştirilemez. Kendine söz veriyor musun?",
+        "SÖZ VERİYORUM",
+        "flex-1 py-2.5 hud-cut-sm bg-ember text-white font-display font-bold text-xs uppercase ember-glow",
+        () => {
+          const until = Date.now() + 30 * 24 * 60 * 60 * 1000;
+          state.globalOathUntil = until;
+          state.quests.forEach(q => {
+            if (!q.oathUntil) q.oathUntil = until;
+          });
+          state.penalties.forEach(p => {
+            if (!p.oathUntil) p.oathUntil = until;
+          });
+          playSFX("oath");
+          saveState();
+          renderAll();
+        }
       );
     }
 
-    function lockSingleQuestOath(questId) {
+    function handleLockSingleQuest(questId) {
       const q = state.quests.find(item => item.id === questId);
       if (!q || isItemOathLocked(q)) return;
       showSystemAlert(
-        'TEKİL GÖREV YEMİN MÜHRÜ',
-        '誓約',
-        `<span class="text-ember font-bold">"${escapeHTML(q.title)}"</span> görevi 30 gün boyunca kilitlenecek ve silinemeyecek. Mühürlensin mi?`,
-        [
-          { label: 'İPTAL', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-          {
-            label: '30G MÜHÜRLE',
-            className: 'flex-1 py-2 hud-cut-sm bg-ember text-white font-hud font-bold text-xs uppercase ember-glow',
-            onClick: () => {
-              q.oathUntil = Date.now() + 30 * 24 * 60 * 60 * 1000;
-              state.oathSignedCount += 1;
-              playSFX('oath');
-              saveState();
-              renderAll();
-            }
-          }
-        ]
+        "TEKİL GÖREV YEMİN MÜHRÜ",
+        "誓約",
+        `<span class="text-ember font-bold">"${escapeHtml(q.title)}"</span> görevi 30 gün boyunca kilitlenecek ve silinemeyecek. Mühürlensin mi?`,
+        "30G MÜHÜRLE",
+        "flex-1 py-2.5 hud-cut-sm bg-ember text-white font-display font-bold text-xs uppercase ember-glow",
+        () => {
+          q.oathUntil = Date.now() + 30 * 24 * 60 * 60 * 1000;
+          playSFX("oath");
+          saveState();
+          renderAll();
+        }
       );
     }
 
     function openCreateModal() {
-      document.getElementById('inp-quest-title').value = '';
-      document.getElementById('inp-quest-oath').checked = false;
-      setCreateType('positive');
-      const m = document.getElementById('create-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
+      document.getElementById("inp-quest-title").value = "";
+      document.getElementById("inp-quest-xp").value = "30";
+      document.getElementById("inp-quest-oath").checked = false;
+      setCreateType("positive");
+      const m = document.getElementById("create-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
     }
 
     function closeCreateModal() {
-      const m = document.getElementById('create-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
+      const m = document.getElementById("create-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
     }
 
     function setCreateType(type) {
       createRecordType = type;
-      const posBtn = document.getElementById('ctype-pos');
-      const penBtn = document.getElementById('ctype-pen');
-      const posFields = document.getElementById('fields-positive');
-      const penFields = document.getElementById('fields-penalty');
-      const saveBtn = document.getElementById('btn-save-record');
+      const posBtn = document.getElementById("ctype-pos");
+      const penBtn = document.getElementById("ctype-pen");
+      const posFields = document.getElementById("fields-positive");
+      const penFields = document.getElementById("fields-penalty");
+      const saveBtn = document.getElementById("btn-save-record");
 
-      if (type === 'positive') {
-        posBtn.className = 'py-2 bg-ember text-white uppercase tracking-wider transition';
-        penBtn.className = 'py-2 text-gray-400 uppercase tracking-wider transition';
-        posFields.classList.remove('hidden');
-        penFields.classList.add('hidden');
-        saveBtn.className = 'w-full py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-hud font-bold text-xs tracking-wider uppercase ember-glow transition';
+      if (type === "positive") {
+        posBtn.className = "py-2 bg-ember text-white uppercase tracking-wider transition";
+        penBtn.className = "py-2 text-gray-400 uppercase tracking-wider transition";
+        posFields.classList.remove("hidden");
+        penFields.classList.add("hidden");
+        saveBtn.className = "w-full py-2.5 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-display font-bold text-xs tracking-wider uppercase ember-glow transition";
       } else {
-        penBtn.className = 'py-2 bg-crimson text-white uppercase tracking-wider transition';
-        posBtn.className = 'py-2 text-gray-400 uppercase tracking-wider transition';
-        penFields.classList.remove('hidden');
-        posFields.classList.add('hidden');
-        saveBtn.className = 'w-full py-2.5 hud-cut-sm bg-crimson hover:bg-red-500 text-white font-hud font-bold text-xs tracking-wider uppercase crimson-glow transition';
+        penBtn.className = "py-2 bg-crimson text-white uppercase tracking-wider transition";
+        posBtn.className = "py-2 text-gray-400 uppercase tracking-wider transition";
+        penFields.classList.remove("hidden");
+        posFields.classList.add("hidden");
+        saveBtn.className = "w-full py-2.5 hud-cut-sm bg-crimson hover:bg-red-500 text-white font-display font-bold text-xs tracking-wider uppercase crimson-glow transition";
       }
     }
 
     function saveNewRecord() {
-      const title = document.getElementById('inp-quest-title').value.trim();
-      if (!title) return;
+      const titleInput = document.getElementById("inp-quest-title");
+      const title = titleInput.value.trim();
+      if (!title) {
+        titleInput.focus();
+        return;
+      }
 
-      if (createRecordType === 'positive') {
-        const stat = document.getElementById('inp-quest-stat').value;
-        const xp = parseInt(document.getElementById('inp-quest-xp').value, 10) || 30;
-        const oathChecked = document.getElementById('inp-quest-oath').checked;
+      if (createRecordType === "positive") {
+        const stat = document.getElementById("inp-quest-stat").value;
+        const rawXP = parseInt(document.getElementById("inp-quest-xp").value, 10) || 30;
+        const xp = Math.min(250, Math.max(10, rawXP));
+        const oathChecked = document.getElementById("inp-quest-oath").checked;
         const oathUntil = oathChecked ? Date.now() + 30 * 24 * 60 * 60 * 1000 : null;
-        if (oathChecked) {
-          state.oathSignedCount += 1;
-          playSFX('oath');
-        } else {
-          playSFX('seal');
-        }
 
         state.quests.push({
-          id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          id: "q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           title,
           stat,
           xp,
           oathUntil,
           completedTotal: 0
         });
-        questFilter = 'active';
+        playSFX(oathChecked ? "oath" : "seal");
+        questFilter = "active";
       } else {
-        const penaltyXP = parseInt(document.getElementById('inp-pen-xp').value, 10) || 50;
+        const penaltyXP = parseInt(document.getElementById("inp-pen-xp").value, 10) || 50;
         state.penalties.push({
-          id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           title,
           penaltyXP,
           oathUntil: null
         });
-        playSFX('seal');
-        questFilter = 'penalties';
+        playSFX("seal");
+        questFilter = "penalties";
       }
 
       saveState();
@@ -1335,27 +1214,21 @@
       renderAll();
     }
 
-    function setQuestFilter(filter) {
-      questFilter = filter;
-      renderQuests();
-    }
-
     function completeQuestIrreversible(questId) {
       const log = getDayLog(state.currentDay);
-      if (log.completedQuestIds.includes(questId)) return; // Irreversible for the day
+      if (log.completedQuestIds.includes(questId)) return;
 
       const q = state.quests.find(item => item.id === questId);
       if (!q) return;
 
       log.completedQuestIds.push(questId);
       q.completedTotal = (q.completedTotal || 0) + 1;
-      state.totalQuestsCompleted += 1;
 
       const statGain = q.xp >= 80 ? 4 : q.xp >= 50 ? 3 : q.xp >= 30 ? 2 : 1;
       state.stats[q.stat] = (state.stats[q.stat] || 10) + statGain;
-      state.stats['DİSİPLİN'] = (state.stats['DİSİPLİN'] || 10) + 1;
+      state.stats.DIS = (state.stats.DIS || 10) + 1;
 
-      playSFX('seal');
+      playSFX("seal");
       applyXPChange(q.xp);
       saveState();
       renderAll();
@@ -1374,23 +1247,17 @@
       if (!p) return;
 
       showSystemAlert(
-        'KURAL İHLALİ CEZASI (罰)',
-        '罰',
-        `<span class="text-crimson font-bold">"${escapeHTML(p.title)}"</span> kuralını çiğnediğini onaylıyor musun? Mevcut puanından <span class="text-crimson font-mono font-bold">-${p.penaltyXP} XP</span> anında kesilecek.`,
-        [
-          { label: 'İPTAL', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-          {
-            label: `-${p.penaltyXP} XP KES`,
-            className: 'flex-1 py-2 hud-cut-sm bg-crimson text-white font-hud font-bold text-xs uppercase crimson-glow',
-            onClick: () => {
-              state.penaltyTriggeredCount += 1;
-              state.stats['DİSİPLİN'] = Math.max(1, (state.stats['DİSİPLİN'] || 10) - 2);
-              applyXPChange(-p.penaltyXP);
-              saveState();
-              renderAll();
-            }
-          }
-        ]
+        "KURAL İHLALİ CEZASI (罰)",
+        "罰",
+        `<span class="text-crimson font-bold">"${escapeHtml(p.title)}"</span> kuralını çiğnediğini onaylıyor musun? Mevcut puanından <span class="text-crimson font-mono font-bold">-${p.penaltyXP} XP</span> anında kesilecek.`,
+        `-${p.penaltyXP} XP KES`,
+        "flex-1 py-2.5 hud-cut-sm bg-crimson text-white font-display font-bold text-xs uppercase crimson-glow",
+        () => {
+          state.stats.DIS = Math.max(1, (state.stats.DIS || 10) - 2);
+          applyXPChange(-p.penaltyXP);
+          saveState();
+          renderAll();
+        }
       );
     }
 
@@ -1403,7 +1270,7 @@
     }
 
     /* =========================================================================
-       9. DAY ROLLOVER & HARD MODE PENALTY EVALUATION
+       9. DAY ROLLOVER & HARD MODE EVALUATION
        ========================================================================= */
     function openAdvanceDayModal() {
       const log = getDayLog(state.currentDay);
@@ -1411,7 +1278,9 @@
 
       let hardModePenalty = 0;
       if (state.hardMode) {
-        unfinishedQuests.forEach(q => { hardModePenalty += q.xp; });
+        unfinishedQuests.forEach(q => {
+          hardModePenalty += q.xp;
+        });
       }
 
       let body = `<div class="space-y-1.5 font-mono text-[11px]">`;
@@ -1431,87 +1300,57 @@
 
       showSystemAlert(
         `GÜN ${state.currentDay} KAPANIŞ PROTOKOLÜ`,
-        '六十六日',
+        "六十六日",
         body,
-        [
-          { label: 'GERİ DÖN', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-          {
-            label: `GÜN ${Math.min(66, state.currentDay + 1)}'E GEÇ`,
-            className = 'flex-1 py-2 hud-cut-sm bg-ember text-white font-hud font-bold text-xs uppercase ember-glow',
-            onClick: () => executeAdvanceDay(unfinishedQuests, hardModePenalty)
+        `GÜN ${Math.min(66, state.currentDay + 1)}'E GEÇ`,
+        "flex-1 py-2.5 hud-cut-sm bg-ember text-white font-display font-bold text-xs uppercase ember-glow",
+        () => {
+          if (hardModePenalty > 0) {
+            applyXPChange(-hardModePenalty);
           }
-        ]
+          if (state.quests.length > 0) {
+            if (unfinishedQuests.length === 0) {
+              state.streak += 1;
+              if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+              playSFX("seal");
+            } else {
+              state.streak = 0;
+            }
+          }
+          if (state.currentDay < 66) {
+            state.currentDay += 1;
+          }
+          selectedHeatmapDay = state.currentDay;
+          getDayLog(state.currentDay);
+          saveState();
+          renderAll();
+        }
       );
     }
 
-    function executeAdvanceDay(unfinishedQuests, hardModePenalty) {
-      if (hardModePenalty > 0) {
-        applyXPChange(-hardModePenalty);
-      }
-
-      if (state.quests.length > 0) {
-        if (unfinishedQuests.length === 0) {
-          state.streak += 1;
-          if (state.streak > state.bestStreak) state.bestStreak = state.streak;
-          playSFX('seal');
-        } else {
-          state.streak = 0;
-        }
-      }
-
-      if (state.currentDay < 66) {
-        state.currentDay += 1;
-      }
-      selectedHeatmapDay = state.currentDay;
-      getDayLog(state.currentDay);
-      saveState();
-      renderAll();
-    }
-
     /* =========================================================================
-       10. FOCUS ARENA (POMODORO COUNTDOWN TIMER)
+       10. FOCUS ARENA (POMODORO TIMER)
        ========================================================================= */
     function setPomodoroPreset(mins) {
       stopTimerInterval();
       pomoMinutes = mins;
       timerSeconds = mins * 60;
-      ['preset-25', 'preset-50', 'preset-custom'].forEach(id => {
-        document.getElementById(id).className = 'py-1.5 bg-obsidian border border-white/10 text-gray-400';
+      ["preset-25", "preset-45", "preset-60"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = "py-2 bg-obsidian border border-white/10 text-gray-400";
       });
-      const activeId = mins === 25 ? 'preset-25' : mins === 50 ? 'preset-50' : 'preset-custom';
-      document.getElementById(activeId).className = 'py-1.5 bg-slatehud border border-ember text-ember font-bold';
+      const activeEl = document.getElementById(`preset-${mins}`);
+      if (activeEl) activeEl.className = "py-2 bg-slatehud border border-ember text-ember font-bold";
       updateTimerDisplay();
     }
 
-    function openCustomTimerPrompt() {
-      showSystemAlert(
-        'ÖZEL ODAK SÜRESİ',
-        '覚醒',
-        `<div class="space-y-2 font-mono text-xs">
-          <label class="block text-gray-400">DAKİKA GİRİN (5 - 180 DK):</label>
-          <input id="custom-pomo-mins" type="number" min="5" max="180" value="40" class="w-full bg-obsidian border border-ember/50 px-3 py-2 text-white" />
-        </div>`,
-        [
-          { label: 'İPTAL', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-          {
-            label: 'UYGULA',
-            className: 'flex-1 py-2 hud-cut-sm bg-ember text-white font-hud font-bold text-xs uppercase',
-            onClick: () => {
-              const val = Math.min(180, Math.max(5, parseInt(document.getElementById('custom-pomo-mins').value, 10) || 40));
-              setPomodoroPreset(val);
-            }
-          }
-        ]
-      );
-    }
-
-    function startOrPauseTimer() {
+    function toggleTimer() {
       if (timerRunning) {
         stopTimerInterval();
       } else {
         getAudioCtx();
         timerRunning = true;
-        document.getElementById('btn-timer-start').textContent = 'DURAKLAT';
+        document.getElementById("btn-timer-start").textContent = "DURAKLAT";
         timerInterval = setInterval(() => {
           timerSeconds--;
           if (timerSeconds <= 0) {
@@ -1529,7 +1368,8 @@
       timerRunning = false;
       if (timerInterval) clearInterval(timerInterval);
       timerInterval = null;
-      document.getElementById('btn-timer-start').textContent = 'BAŞLAT';
+      const btn = document.getElementById("btn-timer-start");
+      if (btn) btn.textContent = "BAŞLAT";
     }
 
     function resetTimer() {
@@ -1539,36 +1379,30 @@
     }
 
     function completeFocusSession() {
-      const earnedXP = Math.max(15, Math.round(pomoMinutes * 1.1));
-      const focusStatGain = pomoMinutes >= 50 ? 5 : 3;
+      const earnedXP = pomoMinutes === 60 ? 80 : pomoMinutes === 45 ? 55 : 30;
+      const focGain = pomoMinutes === 60 ? 6 : pomoMinutes === 45 ? 4 : 3;
 
       state.pomodoroCount += 1;
       state.totalFocusMinutes += pomoMinutes;
-      state.stats['ODAK'] = (state.stats['ODAK'] || 10) + focusStatGain;
-      state.stats['DAYANIKLILIK'] = (state.stats['DAYANIKLILIK'] || 10) + 1;
+      state.stats.FOC = (state.stats.FOC || 10) + focGain;
+      state.stats.VIT = (state.stats.VIT || 10) + 1;
 
-      playSFX('levelup');
+      playSFX("levelup");
       applyXPChange(earnedXP);
-
-      const linkedId = document.getElementById('timer-linked-quest').value;
-      if (linkedId) {
-        completeQuestIrreversible(linkedId);
-      } else {
-        saveState();
-        renderAll();
-      }
+      saveState();
+      renderAll();
     }
 
     function updateTimerDisplay() {
       const m = Math.floor(timerSeconds / 60);
       const s = timerSeconds % 60;
-      document.getElementById('timer-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById("timer-display").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 
-      const xpPreview = Math.max(15, Math.round(pomoMinutes * 1.1));
-      const statPreview = pomoMinutes >= 50 ? 5 : 3;
-      document.getElementById('timer-reward-preview').textContent = `+${xpPreview} XP / +${statPreview} ODAK`;
+      const xpPreview = pomoMinutes === 60 ? 80 : pomoMinutes === 45 ? 55 : 30;
+      const focPreview = pomoMinutes === 60 ? 6 : pomoMinutes === 45 ? 4 : 3;
+      document.getElementById("timer-reward-preview").textContent = `+${xpPreview} XP / +${focPreview} FOC`;
 
-      const ring = document.getElementById('timer-progress-ring');
+      const ring = document.getElementById("timer-progress-ring");
       const circumference = 427.25;
       const total = Math.max(1, pomoMinutes * 60);
       const frac = Math.max(0, Math.min(1, timerSeconds / total));
@@ -1576,70 +1410,37 @@
     }
 
     /* =========================================================================
-       11. JOURNAL, ACHIEVEMENTS, PROFILE & JSON BACKUP
+       11. JOURNAL, PROFILE, BACKUP & RESET
        ========================================================================= */
-    function selectEnergy(lvl) {
-      selectedEnergyLevel = lvl;
-      renderJournal();
-    }
-
     function saveJournalEntry() {
-      const text = document.getElementById('journal-input').value.trim();
+      const inputEl = document.getElementById("journal-input");
+      const text = inputEl.value.trim();
       if (!text) return;
       const isFirstToday = !state.journals[state.currentDay];
       state.journals[state.currentDay] = { text, energy: selectedEnergyLevel };
       if (isFirstToday) {
-        state.stats['ZİHİN'] = (state.stats['ZİHİN'] || 10) + 2;
+        state.stats.INT = (state.stats.INT || 10) + 2;
         applyXPChange(15);
       }
-      playSFX('seal');
+      playSFX("seal");
       saveState();
       renderAll();
-    }
-
-    function checkAchievements() {
-      ACHIEVEMENTS.forEach(a => {
-        if (!state.unlockedAchievements.includes(a.id) && a.check(state)) {
-          state.unlockedAchievements.push(a.id);
-        }
-      });
-    }
-
-    function selectAvatar(id) {
-      state.avatarId = id;
-      playSFX('seal');
-      saveState();
-      renderProfile();
-    }
-
-    function updateHunterName(val) {
-      const cleaned = val.trim().toUpperCase();
-      if (cleaned) {
-        state.hunterName = cleaned;
-        saveState();
-        renderAll();
-      }
     }
 
     function toggleHardMode() {
       if (!state.hardMode) {
         showSystemAlert(
-          'HARD MODE AKTİVASYONU',
-          '罰',
-          'Hard Mode açıldığında günü bitirirken tamamlamadığın her günlük görevin <span class="text-crimson font-bold">%100 XP</span> değeri ceza olarak kesilir. Onaylıyor musun?',
-          [
-            { label: 'VAZGEÇ', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-            {
-              label: 'HARD MODE AÇ',
-              className: 'flex-1 py-2 hud-cut-sm bg-crimson text-white font-hud font-bold text-xs uppercase crimson-glow',
-              onClick: () => {
-                state.hardMode = true;
-                playSFX('oath');
-                saveState();
-                renderAll();
-              }
-            }
-          ]
+          "HARD MODE AKTİVASYONU",
+          "罰",
+          "Hard Mode açıldığında günü bitirirken tamamlamadığın her günlük görevin <span class=\"text-crimson font-bold\">%100 XP</span> değeri ceza olarak kesilir. Onaylıyor musun?",
+          "HARD MODE AÇ",
+          "flex-1 py-2.5 hud-cut-sm bg-crimson text-white font-display font-bold text-xs uppercase crimson-glow",
+          () => {
+            state.hardMode = true;
+            playSFX("oath");
+            saveState();
+            renderAll();
+          }
         );
       } else {
         state.hardMode = false;
@@ -1648,121 +1449,84 @@
       }
     }
 
-    function toggleSound() {
-      state.soundEnabled = !state.soundEnabled;
-      if (state.soundEnabled) playSFX('seal');
-      saveState();
-      renderHeader();
-    }
-
-    function downloadBackupJSON() {
-      const dataStr = JSON.stringify(state, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'alone_protocol_backup.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showSystemAlert('YEDEK İNDİRİLDİ', '覚醒', 'İlerleme verin <span class="text-ember font-mono">alone_protocol_backup.json</span> adıyla indirildi.');
-    }
-
     function copyBackupJSON() {
       const jsonStr = JSON.stringify(state);
-      const ta = document.createElement('textarea');
-      ta.value = jsonStr;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showSystemAlert('YEDEK KOPYALANDI', '覚醒', 'JSON yedek kodun panoya kopyalandı.');
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = jsonStr;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+      showSystemAlert("YEDEK KOPYALANDI", "覚醒", "İlerleme verin panoya kopyalandı. Güvenli bir yere yapıştırıp saklayabilirsin.");
     }
 
-    function importBackupFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (typeof parsed.currentDay === 'number') {
-            state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
-            saveState();
-            renderAll();
-            showSystemAlert('YEDEK YÜKLENDİ', '覚醒', 'ALONE PROTOCOL verilerin başarıyla geri yüklendi.');
-          }
-        } catch (err) {}
-      };
-      reader.readAsText(file);
-    }
-
-    function openImportPasteModal() {
+    function openImportModal() {
       showSystemAlert(
-        'YEDEK KODU YAPIŞTIR',
-        '覚醒',
-        `<textarea id="imp-json-area" rows="4" placeholder="JSON yedek kodunu buraya yapıştır..." class="w-full bg-obsidian border border-white/20 p-2 text-[10px] font-mono text-gray-200"></textarea>`,
-        [
-          { label: 'İPTAL', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-          {
-            label: 'YÜKLE',
-            className: 'flex-1 py-2 hud-cut-sm bg-ember text-white font-hud font-bold text-xs uppercase',
-            onClick: () => {
-              try {
-                const raw = document.getElementById('imp-json-area').value.trim();
-                const parsed = JSON.parse(raw);
-                if (typeof parsed.currentDay === 'number') {
-                  state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
-                  saveState();
-                  renderAll();
-                }
-              } catch (e) {}
+        "YEDEK KODU YÜKLE",
+        "覚醒",
+        `<textarea id="imp-json-area" rows="4" placeholder="Kopyaladığın JSON yedek kodunu buraya yapıştır..." class="w-full bg-obsidian border border-white/20 p-2 text-[11px] font-mono text-gray-200"></textarea>`,
+        "YÜKLE",
+        "flex-1 py-2.5 hud-cut-sm bg-ember text-white font-display font-bold text-xs uppercase ember-glow",
+        () => {
+          try {
+            const raw = document.getElementById("imp-json-area").value.trim();
+            const parsed = JSON.parse(raw);
+            if (typeof parsed.currentDay === "number") {
+              state = {
+                ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+                ...parsed,
+                stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) }
+              };
+              saveState();
+              renderAll();
             }
-          }
-        ]
+          } catch (e) {}
+        }
       );
     }
 
     function confirmFullReset() {
       showSystemAlert(
-        'PROTOKOLÜ SIFIRLA',
-        '罰',
-        'Tüm görevlerin, 66 günlük haritan, seviyen ve başarımların kalıcı olarak silinecek. Emin misin?',
-        [
-          { label: 'VAZGEÇ', className: 'flex-1 py-2 hud-cut-sm bg-slatehud text-gray-300 font-hud font-bold text-xs uppercase' },
-          {
-            label: 'TAMAMEN SİL',
-            className: 'flex-1 py-2 hud-cut-sm bg-crimson text-white font-hud font-bold text-xs uppercase',
-            onClick: () => {
-              localStorage.removeItem(STORAGE_KEY);
-              state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-              selectedHeatmapDay = 1;
-              renderAll();
-            }
-          }
-        ]
+        "PROTOKOLÜ SIFIRLA",
+        "罰",
+        "Tüm görevlerin, 66 günlük matrisin, seviyen ve günlüklerin kalıcı olarak silinecek. Emin misin?",
+        "TAMAMEN SİL",
+        "flex-1 py-2.5 hud-cut-sm bg-crimson text-white font-display font-bold text-xs uppercase crimson-glow",
+        () => {
+          safeRemoveStorage();
+          state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          selectedHeatmapDay = 1;
+          renderAll();
+        }
       );
     }
 
     /* =========================================================================
        12. UI RENDERING PIPELINE
        ========================================================================= */
-    function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
     }
 
     function switchTab(tab) {
       activeTab = tab;
-      ['protocol', 'arena', 'journal', 'profile'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      ["protocol", "arena", "journal", "profile"].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
         const navBtn = document.getElementById(`nav-${t}`);
         if (t === tab) {
-          navBtn.classList.remove('text-gray-500', 'border-transparent');
-          navBtn.classList.add('text-ember', 'border-ember');
+          navBtn.classList.remove("text-gray-500", "border-transparent");
+          navBtn.classList.add("text-ember", "border-ember");
         } else {
-          navBtn.classList.add('text-gray-500', 'border-transparent');
-          navBtn.classList.remove('text-ember', 'border-ember');
+          navBtn.classList.add("text-gray-500", "border-transparent");
+          navBtn.classList.remove("text-ember", "border-ember");
         }
       });
       renderAll();
@@ -1772,39 +1536,39 @@
       const lvlInfo = getLevelInfo(state.totalXP);
       const rankInfo = getRankInfo(state.totalXP);
 
-      document.getElementById('hdr-day-badge').textContent = `GÜN ${state.currentDay} / 66`;
-      document.getElementById('hdr-rank-badge').textContent = rankInfo.current.name;
-      document.getElementById('hdr-rank-badge').style.color = rankInfo.current.color;
+      document.getElementById("hdr-day-badge").textContent = `GÜN ${state.currentDay} / 66`;
+      document.getElementById("hdr-rank-badge").textContent = rankInfo.current.name;
+      document.getElementById("hdr-rank-badge").style.color = rankInfo.current.color;
 
-      document.getElementById('hdr-hardmode-pill').classList.toggle('hidden', !state.hardMode);
-      document.getElementById('icon-sound-on').classList.toggle('hidden', !state.soundEnabled);
-      document.getElementById('icon-sound-off').classList.toggle('hidden', state.soundEnabled);
-      document.getElementById('lbl-sound-state').textContent = state.soundEnabled ? 'SFX: AÇIK' : 'SFX: KAPALI';
+      document.getElementById("hdr-hardmode-pill").classList.toggle("hidden", !state.hardMode);
+      document.getElementById("icon-sound-on").classList.toggle("hidden", !state.soundEnabled);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", state.soundEnabled);
+      document.getElementById("lbl-sound-state").textContent = state.soundEnabled ? "SFX: AÇIK" : "SFX: KAPALI";
 
-      document.getElementById('hud-level').textContent = lvlInfo.level;
-      const xpEl = document.getElementById('hud-xp');
+      document.getElementById("hud-level").textContent = lvlInfo.level;
+      const xpEl = document.getElementById("hud-xp");
       if (state.totalXP < 0) {
         xpEl.textContent = `${state.totalXP} BORÇ`;
-        xpEl.className = 'font-mono font-bold text-[11px] text-crimson';
+        xpEl.className = "font-mono font-bold text-[11px] text-crimson";
       } else {
-        xpEl.textContent = state.totalXP.toLocaleString('tr-TR');
-        xpEl.className = 'font-mono font-bold text-xs text-ember';
+        xpEl.textContent = state.totalXP.toLocaleString("tr-TR");
+        xpEl.className = "font-mono font-bold text-xs text-ember";
       }
 
-      document.getElementById('hud-streak').textContent = `${state.streak}G`;
+      document.getElementById("hud-streak").textContent = `${state.streak}G`;
       const activeOaths = state.quests.filter(q => isItemOathLocked(q)).length;
-      document.getElementById('hud-oaths').textContent = activeOaths;
+      document.getElementById("hud-oaths").textContent = activeOaths;
 
-      document.getElementById('hud-xp-status-label').textContent =
-        lvlInfo.isDebt ? 'XP BORCU AKTİF — BORCU KAPAT!' : `SEVİYE ${lvlInfo.level + 1} İLERLEMESİ`;
-      document.getElementById('hud-xp-fraction').textContent =
+      document.getElementById("hud-xp-status-label").textContent =
+        lvlInfo.isDebt ? "XP BORCU AKTİF — BORCU KAPAT!" : `SEVİYE ${lvlInfo.level + 1} İLERLEMESİ`;
+      document.getElementById("hud-xp-fraction").textContent =
         lvlInfo.isDebt ? `${state.totalXP} / 0 XP` : `${lvlInfo.currentInLevel} / ${lvlInfo.neededForNext} XP`;
-      document.getElementById('hud-xp-bar').style.width = `${lvlInfo.pct}%`;
+      document.getElementById("hud-xp-bar").style.width = `${lvlInfo.pct}%`;
     }
 
     function renderHeatmap() {
-      const grid = document.getElementById('heatmap-grid');
-      grid.innerHTML = '';
+      const grid = document.getElementById("heatmap-grid");
+      grid.innerHTML = "";
 
       const posXPs = [];
       for (let d = 1; d <= 66; d++) {
@@ -1815,47 +1579,46 @@
 
       for (let day = 1; day <= 66; day++) {
         const net = state.dayLogs[day]?.netXP || 0;
-        let bgStyle = 'bg-[#131722] border-white/10 text-gray-500';
+        let bgStyle = "bg-[#131722] border-white/10 text-gray-500";
 
         if (net < 0) {
-          bgStyle = 'bg-[#FF1E42] border-red-300/70 text-white font-bold shadow-[0_0_8px_rgba(255,30,66,0.55)]';
+          bgStyle = "bg-[#E11D48] border-red-300/70 text-white font-bold";
         } else if (net > 0) {
           const ratio = net / Math.max(1, avgXP);
-          if (ratio < 0.55) bgStyle = 'bg-[#FACC15] border-yellow-200/50 text-black font-bold';
-          else if (ratio < 0.95) bgStyle = 'bg-[#F97316] border-orange-300/60 text-white font-bold';
-          else if (ratio < 1.35) bgStyle = 'bg-[#FF4D1D] border-orange-200/70 text-white font-bold';
-          else bgStyle = 'bg-[#DC2626] border-red-300 text-white font-bold shadow-[0_0_10px_#DC2626]';
+          if (ratio < 0.55) bgStyle = "bg-[#FACC15] border-yellow-200/50 text-black font-bold";
+          else if (ratio < 0.95) bgStyle = "bg-[#F97316] border-orange-300/60 text-white font-bold";
+          else if (ratio < 1.35) bgStyle = "bg-[#FF5500] border-orange-200/70 text-white font-bold";
+          else bgStyle = "bg-[#DC2626] border-red-300 text-white font-bold";
         }
 
         const isCurrent = day === state.currentDay;
         const isSelected = day === selectedHeatmapDay;
 
-        const cell = document.createElement('button');
-        cell.className = `aspect-square text-[9px] font-mono border flex items-center justify-center transition ${bgStyle} ${isCurrent ? 'ring-1 ring-white' : ''} ${isSelected ? 'scale-110 z-10' : ''}`;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.setAttribute("data-action", "select-heatmap-day");
+        cell.setAttribute("data-day", String(day));
+        cell.className = `aspect-square text-[10px] font-mono border flex items-center justify-center transition ${bgStyle} ${isCurrent ? "ring-1 ring-white" : ""} ${isSelected ? "scale-110 z-10" : ""}`;
         cell.textContent = day;
-        cell.onclick = () => {
-          selectedHeatmapDay = day;
-          renderHeatmap();
-        };
         grid.appendChild(cell);
       }
 
       const selNet = state.dayLogs[selectedHeatmapDay]?.netXP || 0;
       const selDone = state.dayLogs[selectedHeatmapDay]?.completedQuestIds?.length || 0;
-      document.getElementById('heatmap-inspector').innerHTML =
-        `<span class="text-ember font-bold">GÜN ${selectedHeatmapDay}:</span> ${selNet >= 0 ? '+' + selNet : selNet} XP (${selDone} Görev)`;
+      document.getElementById("heatmap-inspector").innerHTML =
+        `<span class="text-ember font-bold">GÜN ${selectedHeatmapDay}:</span> ${selNet >= 0 ? "+" + selNet : selNet} XP (${selDone} Görev)`;
     }
 
     function renderOathBanner() {
       const locked = isGlobalOathLocked();
-      document.getElementById('oath-unlocked-view').classList.toggle('hidden', locked);
-      document.getElementById('oath-locked-view').classList.toggle('hidden', !locked);
+      document.getElementById("oath-unlocked-view").classList.toggle("hidden", locked);
+      document.getElementById("oath-locked-view").classList.toggle("hidden", !locked);
       if (locked) {
         const diff = Math.max(0, state.globalOathUntil - Date.now());
         const d = Math.floor(diff / (24 * 3600 * 1000));
         const h = Math.floor((diff % (24 * 3600 * 1000)) / (3600 * 1000));
         const m = Math.floor((diff % (3600 * 1000)) / (60 * 1000));
-        document.getElementById('oath-countdown').textContent = `${d}G ${h}S ${m}D`;
+        document.getElementById("oath-countdown").textContent = `${d}G ${h}S ${m}D`;
       }
     }
 
@@ -1864,70 +1627,70 @@
       const activeQuests = state.quests.filter(q => !log.completedQuestIds.includes(q.id));
       const doneQuests = state.quests.filter(q => log.completedQuestIds.includes(q.id));
 
-      document.getElementById('count-active').textContent = activeQuests.length;
-      document.getElementById('count-done').textContent = doneQuests.length;
-      document.getElementById('count-penalties').textContent = state.penalties.length;
+      document.getElementById("count-active").textContent = activeQuests.length;
+      document.getElementById("count-done").textContent = doneQuests.length;
+      document.getElementById("count-penalties").textContent = state.penalties.length;
 
-      ['active', 'done', 'penalties'].forEach(f => {
+      ["active", "done", "penalties"].forEach(f => {
         const btn = document.getElementById(`qfilter-${f}`);
-        btn.className = f === questFilter ? 'px-2.5 py-1.5 bg-ember text-white transition' : 'px-2.5 py-1.5 text-gray-400 hover:text-white transition';
+        btn.className = f === questFilter ? "px-2.5 py-1.5 bg-ember text-white transition" : "px-2.5 py-1.5 text-gray-400 hover:text-white transition";
       });
 
-      const listEl = document.getElementById('quests-list');
-      listEl.innerHTML = '';
+      const listEl = document.getElementById("quests-list");
+      listEl.innerHTML = "";
 
-      if (questFilter === 'active') {
+      if (questFilter === "active") {
         if (activeQuests.length === 0) {
           listEl.innerHTML = `<div class="hud-bracket p-6 text-center space-y-2">
-            <div class="font-hud font-bold text-xs text-gray-300 uppercase">孤高 PROTOKOL LİSTESİ BOŞ</div>
-            <p class="text-[11px] text-gray-400">Sağ üstteki <span class="text-ember font-bold">+ YENİ KAYIT</span> butonuna basarak kendi günlük görevlerini oluştur.</p>
+            <div class="font-display font-bold text-xs text-gray-200 uppercase">孤高 PROTOKOL LİSTESİ BOŞ</div>
+            <p class="text-xs text-gray-400">Sağ üstteki <span class="text-ember font-bold">+ YENİ KAYIT</span> butonuna basarak kendi günlük görevlerini oluştur.</p>
           </div>`;
           return;
         }
         activeQuests.forEach(q => {
           const itemLocked = isItemOathLocked(q);
-          const card = document.createElement('div');
-          card.className = 'hud-bracket p-3 flex items-center justify-between gap-2.5';
+          const card = document.createElement("div");
+          card.className = "hud-bracket p-3 flex items-center justify-between gap-2.5";
           card.innerHTML = `
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[9px] font-mono px-1.5 py-0.5 bg-ember/15 text-ember border border-ember/30 uppercase">${escapeHTML(q.stat)}</span>
-                <span class="text-[10px] font-mono font-bold text-amber-400">+${q.xp} XP</span>
-                ${itemLocked ? `<span class="text-[9px] font-mono px-1.5 py-0.5 bg-arcane/20 text-purple-300 border border-arcane/40">誓約 ${formatRemainingDays(q.oathUntil || state.globalOathUntil)}</span>` : ''}
+                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-ember/15 text-ember border border-ember/30 uppercase">${escapeHtml(q.stat)}</span>
+                <span class="text-[11px] font-mono font-bold text-amber-400">+${q.xp} XP</span>
+                ${itemLocked ? `<span class="text-[10px] font-mono px-1.5 py-0.5 bg-arcane/20 text-purple-300 border border-arcane/40">誓約 ${formatRemainingDays(q.oathUntil || state.globalOathUntil)}</span>` : ""}
               </div>
-              <div class="font-hud font-bold text-sm text-white mt-1 truncate">${escapeHTML(q.title)}</div>
+              <div class="font-hud font-bold text-base text-white mt-1 truncate">${escapeHtml(q.title)}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               ${!itemLocked ? `
-                <button onclick="lockSingleQuestOath('${q.id}')" class="p-2 text-gray-400 hover:text-ember" title="30 Gün Yemin Mührü Bas">
+                <button type="button" data-action="lock-quest" data-id="${q.id}" class="p-2 text-gray-400 hover:text-ember" title="30 Gün Yemin Mührü Bas">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
                 </button>
-                <button onclick="deleteQuest('${q.id}')" class="p-2 text-gray-500 hover:text-crimson" title="Sil">
+                <button type="button" data-action="delete-quest" data-id="${q.id}" class="p-2 text-gray-500 hover:text-crimson" title="Sil">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
                 </button>
-              ` : ''}
-              <button onclick="completeQuestIrreversible('${q.id}')" class="px-3 py-2 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-hud font-bold text-xs uppercase tracking-wider ember-glow active:scale-95 transition">
+              ` : ""}
+              <button type="button" data-action="complete-quest" data-id="${q.id}" class="px-3 py-2 hud-cut-sm bg-ember hover:bg-orange-500 text-white font-display font-bold text-[11px] uppercase tracking-wider ember-glow active:scale-95 transition">
                 ONAYLA
               </button>
             </div>
           `;
           listEl.appendChild(card);
         });
-      } else if (questFilter === 'done') {
+      } else if (questFilter === "done") {
         if (doneQuests.length === 0) {
-          listEl.innerHTML = `<div class="hud-bracket p-5 text-center text-[11px] font-mono text-gray-400">Bugün henüz tamamlanan görev yok.</div>`;
+          listEl.innerHTML = `<div class="hud-bracket p-5 text-center text-xs font-mono text-gray-400">Bugün henüz tamamlanan görev yok.</div>`;
           return;
         }
         doneQuests.forEach(q => {
-          const card = document.createElement('div');
-          card.className = 'hud-bracket p-3 flex items-center justify-between gap-2 opacity-80';
+          const card = document.createElement("div");
+          card.className = "hud-bracket p-3 flex items-center justify-between gap-2 opacity-80";
           card.innerHTML = `
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="text-[9px] font-mono px-1.5 py-0.5 bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">MÜHÜRLENDİ</span>
-                <span class="text-[10px] font-mono text-emerald-400">+${q.xp} XP</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">MÜHÜRLENDİ</span>
+                <span class="text-[11px] font-mono text-emerald-400">+${q.xp} XP</span>
               </div>
-              <div class="font-hud font-bold text-sm text-gray-300 line-through mt-1">${escapeHTML(q.title)}</div>
+              <div class="font-hud font-bold text-base text-gray-300 line-through mt-1">${escapeHtml(q.title)}</div>
             </div>
             <svg class="w-5 h-5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -1938,27 +1701,27 @@
       } else {
         if (state.penalties.length === 0) {
           listEl.innerHTML = `<div class="hud-bracket hud-bracket-crimson p-6 text-center space-y-2">
-            <div class="font-hud font-bold text-xs text-crimson uppercase">罰 CEZA KARTI TANIMLANMADI</div>
-            <p class="text-[11px] text-gray-400">Uzak durman gereken alışkanlıkları <span class="text-crimson font-bold">-XP Ceza Kartı</span> olarak ekle.</p>
+            <div class="font-display font-bold text-xs text-crimson uppercase">罰 CEZA KARTI TANIMLANMADI</div>
+            <p class="text-xs text-gray-400">Uzak durman gereken alışkanlıkları <span class="text-crimson font-bold">-XP Ceza Kartı</span> olarak ekle.</p>
           </div>`;
           return;
         }
         state.penalties.forEach(p => {
           const itemLocked = isItemOathLocked(p);
-          const card = document.createElement('div');
-          card.className = 'hud-bracket hud-bracket-crimson p-3 flex items-center justify-between gap-2.5';
+          const card = document.createElement("div");
+          card.className = "hud-bracket hud-bracket-crimson p-3 flex items-center justify-between gap-2.5";
           card.innerHTML = `
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="text-[9px] font-mono px-1.5 py-0.5 bg-crimson/20 text-crimson border border-crimson/40">罰 -${p.penaltyXP} XP</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 bg-crimson/20 text-crimson border border-crimson/40">罰 -${p.penaltyXP} XP</span>
               </div>
-              <div class="font-hud font-bold text-sm text-white mt-1 truncate">${escapeHTML(p.title)}</div>
+              <div class="font-hud font-bold text-base text-white mt-1 truncate">${escapeHtml(p.title)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${!itemLocked ? `<button onclick="deletePenalty('${p.id}')" class="p-2 text-gray-500 hover:text-crimson">
+              ${!itemLocked ? `<button type="button" data-action="delete-penalty" data-id="${p.id}" class="p-2 text-gray-500 hover:text-crimson">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
-              </button>` : ''}
-              <button onclick="triggerPenaltyCard('${p.id}')" class="px-3 py-2 hud-cut-sm bg-crimson hover:bg-red-500 text-white font-hud font-bold text-xs uppercase tracking-wider crimson-glow active:scale-95 transition">
+              </button>` : ""}
+              <button type="button" data-action="trigger-penalty" data-id="${p.id}" class="px-3 py-2 hud-cut-sm bg-crimson hover:bg-red-500 text-white font-display font-bold text-[11px] uppercase tracking-wider crimson-glow active:scale-95 transition">
                 CEZA KES
               </button>
             </div>
@@ -1969,27 +1732,12 @@
     }
 
     function renderArena() {
-      const log = getDayLog(state.currentDay);
-      const sel = document.getElementById('timer-linked-quest');
-      const prev = sel.value;
-      sel.innerHTML = `<option value="">-- Serbest Odak Seansı --</option>`;
-      state.quests.forEach(q => {
-        if (!log.completedQuestIds.includes(q.id)) {
-          const opt = document.createElement('option');
-          opt.value = q.id;
-          opt.textContent = `${q.title} (+${q.xp} XP)`;
-          sel.appendChild(opt);
-        }
-      });
-      sel.value = prev;
-
-      document.getElementById('arena-sessions-count').textContent = `${state.pomodoroCount} SEANS`;
-      document.getElementById('arena-total-mins').textContent = `${state.totalFocusMinutes} DK`;
+      document.getElementById("arena-sessions-count").textContent = `${state.pomodoroCount} SEANS`;
+      document.getElementById("arena-total-mins").textContent = `${state.totalFocusMinutes} DK`;
       updateTimerDisplay();
     }
 
     function renderJournal() {
-      // Signature Habit
       let bestQuest = null;
       state.quests.forEach(q => {
         if ((q.completedTotal || 0) > 0 && (!bestQuest || q.completedTotal > bestQuest.completedTotal)) {
@@ -1997,127 +1745,98 @@
         }
       });
       if (bestQuest) {
-        document.getElementById('signature-habit-title').textContent = bestQuest.title;
-        document.getElementById('signature-habit-meta').textContent = `${bestQuest.completedTotal} Kez Mühürlendi • Stat: ${bestQuest.stat}`;
+        document.getElementById("signature-habit-title").textContent = bestQuest.title;
+        document.getElementById("signature-habit-meta").textContent = `${bestQuest.completedTotal} Kez Mühürlendi • Stat: ${bestQuest.stat}`;
       } else {
-        document.getElementById('signature-habit-title').textContent = 'Henüz mühürlenen görev yok';
-        document.getElementById('signature-habit-meta').textContent = 'En çok tamamladığın görev otomatik burada sabitlenir.';
+        document.getElementById("signature-habit-title").textContent = "Henüz mühürlenen görev yok";
+        document.getElementById("signature-habit-meta").textContent = "En çok tamamladığın görev otomatik burada sabitlenir.";
       }
 
-      document.getElementById('journal-day-tag').textContent = `GÜN ${state.currentDay}`;
+      document.getElementById("journal-day-tag").textContent = `GÜN ${state.currentDay}`;
       const existing = state.journals[state.currentDay];
-      if (existing && document.activeElement !== document.getElementById('journal-input')) {
-        document.getElementById('journal-input').value = existing.text;
+      if (existing && document.activeElement !== document.getElementById("journal-input")) {
+        document.getElementById("journal-input").value = existing.text;
         selectedEnergyLevel = existing.energy || 3;
       }
 
-      const energyEl = document.getElementById('energy-selector');
-      energyEl.innerHTML = '';
+      const energyEl = document.getElementById("energy-selector");
+      energyEl.innerHTML = "";
       for (let i = 1; i <= 5; i++) {
-        const btn = document.createElement('button');
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-action", "select-energy");
+        btn.setAttribute("data-level", String(i));
         btn.className = `py-1.5 font-mono font-bold text-xs border transition ${
-          selectedEnergyLevel === i ? 'bg-ember border-ember text-white' : 'bg-obsidian border-white/10 text-gray-400'
+          selectedEnergyLevel === i ? "bg-ember border-ember text-white" : "bg-obsidian border-white/10 text-gray-400"
         }`;
         btn.textContent = `LVL ${i}`;
-        btn.onclick = () => selectEnergy(i);
         energyEl.appendChild(btn);
       }
 
-      const histEl = document.getElementById('journal-history');
-      histEl.innerHTML = '';
+      const histEl = document.getElementById("journal-history");
+      histEl.innerHTML = "";
       const keys = Object.keys(state.journals).map(Number).sort((a, b) => b - a);
       if (keys.length === 0) {
-        histEl.innerHTML = `<div class="text-[10px] font-mono text-gray-500 text-center">Henüz geçmiş günlük kaydı yok.</div>`;
+        histEl.innerHTML = `<div class="text-xs font-mono text-gray-500 text-center">Henüz geçmiş günlük kaydı yok.</div>`;
         return;
       }
       keys.forEach(dayNum => {
         const entry = state.journals[dayNum];
-        const div = document.createElement('div');
-        div.className = 'bg-obsidian border border-white/10 p-2.5 text-xs';
+        const div = document.createElement("div");
+        div.className = "bg-obsidian border border-white/10 p-2.5 text-xs";
         div.innerHTML = `
-          <div class="flex justify-between text-[9px] font-mono text-ember mb-1">
+          <div class="flex justify-between text-[10px] font-mono text-ember mb-1">
             <span>GÜN ${dayNum}</span>
             <span>ENERJİ: ${entry.energy}/5</span>
           </div>
-          <p class="text-gray-300 text-[11px] leading-snug">${escapeHTML(entry.text)}</p>
+          <p class="text-gray-200 text-xs leading-snug">${escapeHtml(entry.text)}</p>
         `;
         histEl.appendChild(div);
       });
-    }
-
-    function renderStatsRadar() {
-      const svg = document.getElementById('stats-radar-svg');
-      const cx = 100, cy = 100, maxR = 72;
-      const angles = [-90, -18, 54, 126, 198].map(deg => (deg * Math.PI) / 180);
-
-      let html = '';
-      // Concentric pentagon webs
-      [0.33, 0.66, 1.0].forEach(scale => {
-        const pts = angles.map(a => `${cx + Math.cos(a) * maxR * scale},${cy + Math.sin(a) * maxR * scale}`).join(' ');
-        html += `<polygon points="${pts}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>`;
-      });
-      angles.forEach(a => {
-        html += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(a) * maxR}" y2="${cy + Math.sin(a) * maxR}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
-      });
-
-      // Data polygon
-      const dataPts = STAT_KEYS.map((k, idx) => {
-        const val = Math.min(100, Math.max(8, state.stats[k] || 10));
-        const r = (val / 100) * maxR;
-        return `${cx + Math.cos(angles[idx]) * r},${cy + Math.sin(angles[idx]) * r}`;
-      }).join(' ');
-      html += `<polygon points="${dataPts}" fill="rgba(255,77,29,0.28)" stroke="#FF4D1D" stroke-width="2"/>`;
-
-      // Labels
-      STAT_KEYS.forEach((k, idx) => {
-        const lx = cx + Math.cos(angles[idx]) * (maxR + 16);
-        const ly = cy + Math.sin(angles[idx]) * (maxR + 16);
-        html += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" fill="#D1D5DB" font-size="8" font-family="Chakra Petch, sans-serif" font-weight="700">${k}</text>`;
-      });
-      svg.innerHTML = html;
     }
 
     function renderProfile() {
       const lvl = getLevelInfo(state.totalXP).level;
       const rankInfo = getRankInfo(state.totalXP);
 
-      document.getElementById('profile-name-input').value = state.hunterName;
-      document.getElementById('profile-rank-pill').textContent = rankInfo.current.name;
-      document.getElementById('profile-rank-pill').style.color = rankInfo.current.color;
-      document.getElementById('profile-level-text').textContent = lvl;
-      document.getElementById('profile-next-rank-text').textContent = rankInfo.next
-        ? `${rankInfo.next.name}: ${rankInfo.remaining.toLocaleString('tr-TR')} XP kaldı`
-        : 'EN ÜST RÜTBE: MONARCH';
+      const nameInput = document.getElementById("profile-name-input");
+      if (document.activeElement !== nameInput) {
+        nameInput.value = state.hunterName;
+      }
+      document.getElementById("profile-rank-pill").textContent = rankInfo.current.name;
+      document.getElementById("profile-rank-pill").style.color = rankInfo.current.color;
+      document.getElementById("profile-level-text").textContent = lvl;
+      document.getElementById("profile-next-rank-text").textContent = rankInfo.next
+        ? `${rankInfo.next.name}: ${rankInfo.remaining.toLocaleString("tr-TR")} XP kaldı`
+        : "EN ÜST RÜTBE: MONARCH";
 
-      // Rank-reactive glowing avatar frame
-      document.getElementById('profile-avatar-frame').className =
+      document.getElementById("profile-avatar-frame").className =
         `w-20 h-20 hud-cut p-0.5 bg-gradient-to-br ${rankInfo.current.frame} shrink-0 ember-glow`;
       const av = ANIME_AVATARS[state.avatarId] || ANIME_AVATARS[0];
-      document.getElementById('profile-avatar-render').innerHTML = av.svg;
+      document.getElementById("profile-avatar-render").innerHTML = av.svg;
 
-      // 5 Anime Portraits Grid
-      const grid = document.getElementById('avatar-selector-grid');
-      grid.innerHTML = '';
+      const grid = document.getElementById("avatar-selector-grid");
+      grid.innerHTML = "";
       ANIME_AVATARS.forEach(a => {
-        const btn = document.createElement('button');
-        btn.className = `aspect-square hud-cut-sm p-0.5 border ${state.avatarId === a.id ? 'border-ember bg-ember' : 'border-white/15 bg-obsidian opacity-70'}`;
-        btn.innerHTML = `<div class="w-full h-full bg-void hud-cut-sm overflow-hidden">${a.svg}</div>`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-action", "select-avatar");
+        btn.setAttribute("data-avatar-id", String(a.id));
+        btn.className = `aspect-square hud-cut-sm p-0.5 border ${state.avatarId === a.id ? "border-ember bg-ember" : "border-white/15 bg-obsidian opacity-75"}`;
+        btn.innerHTML = `<div class="w-full h-full bg-void hud-cut-sm overflow-hidden pointer-events-none">${a.svg}</div>`;
         btn.title = a.name;
-        btn.onclick = () => selectAvatar(a.id);
         grid.appendChild(btn);
       });
 
-      // Radar + 5 Stat Bars
-      renderStatsRadar();
-      const barsEl = document.getElementById('profile-stats-bars');
-      barsEl.innerHTML = '';
-      STAT_KEYS.forEach(k => {
-        const val = state.stats[k] || 10;
+      const barsEl = document.getElementById("profile-stats-bars");
+      barsEl.innerHTML = "";
+      STAT_DEFS.forEach(st => {
+        const val = state.stats[st.key] || 10;
         const pct = Math.min(100, Math.round((val / 100) * 100));
-        const row = document.createElement('div');
+        const row = document.createElement("div");
         row.innerHTML = `
-          <div class="flex justify-between text-[10px] font-mono mb-1">
-            <span class="text-gray-300 font-bold">${k}</span>
+          <div class="flex justify-between text-xs font-mono mb-1">
+            <span class="text-gray-200 font-bold">${st.label}</span>
             <span class="text-ember font-bold">${val}</span>
           </div>
           <div class="w-full h-1.5 bg-obsidian border border-white/10 overflow-hidden">
@@ -2127,62 +1846,154 @@
         barsEl.appendChild(row);
       });
 
-      // Hard Mode Switch UI
-      const swBtn = document.getElementById('btn-hardmode-switch');
-      const knob = document.getElementById('hardmode-knob');
+      const swBtn = document.getElementById("btn-hardmode-switch");
+      const knob = document.getElementById("hardmode-knob");
       if (state.hardMode) {
-        swBtn.className = 'w-12 h-6 bg-crimson/25 border border-crimson p-0.5 transition shrink-0 relative';
-        knob.className = 'block w-4 h-4 bg-crimson translate-x-6 transition-transform';
+        swBtn.className = "w-12 h-6 bg-crimson/25 border border-crimson p-0.5 transition shrink-0 relative";
+        knob.className = "block w-4 h-4 bg-crimson translate-x-6 transition-transform pointer-events-none";
       } else {
-        swBtn.className = 'w-12 h-6 bg-obsidian border border-white/20 p-0.5 transition shrink-0 relative';
-        knob.className = 'block w-4 h-4 bg-gray-500 translate-x-0 transition-transform';
+        swBtn.className = "w-12 h-6 bg-obsidian border border-white/20 p-0.5 transition shrink-0 relative";
+        knob.className = "block w-4 h-4 bg-gray-500 translate-x-0 transition-transform pointer-events-none";
       }
-
-      // 50 Vector Achievements Grid
-      document.getElementById('ach-unlocked-count').textContent = `${state.unlockedAchievements.length} / 50`;
-      const achGrid = document.getElementById('achievements-grid');
-      achGrid.innerHTML = '';
-      ACHIEVEMENTS.forEach(a => {
-        const unlocked = state.unlockedAchievements.includes(a.id);
-        const btn = document.createElement('button');
-        btn.className = `aspect-square hud-cut-sm border flex flex-col items-center justify-center p-1 transition ${
-          unlocked ? 'bg-ember/15 border-ember text-ember ember-glow' : 'bg-obsidian border-white/10 text-gray-600'
-        }`;
-        btn.innerHTML = unlocked
-          ? `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-             <span class="text-[7px] font-mono text-white truncate w-full mt-0.5">${escapeHTML(a.title)}</span>`
-          : `<span class="font-hud font-bold text-sm">?</span>`;
-        btn.onclick = () => {
-          showSystemAlert(
-            unlocked ? `ROZET AÇIK: ${a.title}` : 'KİLİTLİ BAŞARIM',
-            unlocked ? '覚醒' : '孤',
-            `<span class="text-gray-200">${escapeHTML(a.desc)}</span>`
-          );
-        };
-        achGrid.appendChild(btn);
-      });
     }
 
     function renderAll() {
       renderHeader();
-      if (activeTab === 'protocol') {
+      if (activeTab === "protocol") {
         renderHeatmap();
         renderOathBanner();
         renderQuests();
-      } else if (activeTab === 'arena') {
+      } else if (activeTab === "arena") {
         renderArena();
-      } else if (activeTab === 'journal') {
+      } else if (activeTab === "journal") {
         renderJournal();
-      } else if (activeTab === 'profile') {
+      } else if (activeTab === "profile") {
         renderProfile();
       }
     }
 
+    /* =========================================================================
+       13. UNIFIED EVENT DELEGATION (GUARANTEED TOUCH & CLICK RESPONSE)
+       ========================================================================= */
+    document.addEventListener("click", function (e) {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+
+      const action = target.getAttribute("data-action");
+      if (!action) return;
+
+      switch (action) {
+        case "toggle-sound":
+          state.soundEnabled = !state.soundEnabled;
+          if (state.soundEnabled) playSFX("seal");
+          saveState();
+          renderHeader();
+          break;
+        case "switch-tab":
+          switchTab(target.getAttribute("data-tab"));
+          break;
+        case "select-heatmap-day":
+          selectedHeatmapDay = parseInt(target.getAttribute("data-day"), 10) || state.currentDay;
+          renderHeatmap();
+          break;
+        case "open-advance-day":
+          openAdvanceDayModal();
+          break;
+        case "open-global-oath":
+          handleGlobalOath();
+          break;
+        case "filter-quests":
+          questFilter = target.getAttribute("data-filter") || "active";
+          renderQuests();
+          break;
+        case "open-create-modal":
+          openCreateModal();
+          break;
+        case "close-create-modal":
+          closeCreateModal();
+          break;
+        case "set-create-type":
+          setCreateType(target.getAttribute("data-ctype"));
+          break;
+        case "save-new-record":
+          saveNewRecord();
+          break;
+        case "complete-quest":
+          completeQuestIrreversible(target.getAttribute("data-id"));
+          break;
+        case "lock-quest":
+          handleLockSingleQuest(target.getAttribute("data-id"));
+          break;
+        case "delete-quest":
+          deleteQuest(target.getAttribute("data-id"));
+          break;
+        case "trigger-penalty":
+          triggerPenaltyCard(target.getAttribute("data-id"));
+          break;
+        case "delete-penalty":
+          deletePenalty(target.getAttribute("data-id"));
+          break;
+        case "set-timer-preset":
+          setPomodoroPreset(parseInt(target.getAttribute("data-mins"), 10) || 25);
+          break;
+        case "toggle-timer":
+          toggleTimer();
+          break;
+        case "reset-timer":
+          resetTimer();
+          break;
+        case "select-energy":
+          selectedEnergyLevel = parseInt(target.getAttribute("data-level"), 10) || 3;
+          renderJournal();
+          break;
+        case "save-journal":
+          saveJournalEntry();
+          break;
+        case "select-avatar":
+          state.avatarId = parseInt(target.getAttribute("data-avatar-id"), 10) || 0;
+          playSFX("seal");
+          saveState();
+          renderProfile();
+          break;
+        case "toggle-hardmode":
+          toggleHardMode();
+          break;
+        case "copy-backup":
+          copyBackupJSON();
+          break;
+        case "open-import-modal":
+          openImportModal();
+          break;
+        case "confirm-reset":
+          confirmFullReset();
+          break;
+        case "close-system-alert":
+          closeSystemAlert();
+          break;
+        case "confirm-system-alert": {
+          const fn = pendingConfirmAction;
+          closeSystemAlert();
+          if (typeof fn === "function") fn();
+          break;
+        }
+      }
+    });
+
+    document.getElementById("profile-name-input").addEventListener("change", function (e) {
+      const cleaned = e.target.value.trim().toUpperCase();
+      if (cleaned) {
+        state.hunterName = cleaned;
+        saveState();
+        renderAll();
+      }
+    });
+
     function initEmbers() {
-      const container = document.getElementById('ember-container');
-      for (let i = 0; i < 16; i++) {
-        const p = document.createElement('div');
-        p.className = 'ember-particle';
+      const container = document.getElementById("ember-container");
+      if (!container) return;
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement("div");
+        p.className = "ember-particle";
         p.style.left = `${Math.random() * 100}vw`;
         p.style.animationDuration = `${7 + Math.random() * 9}s`;
         p.style.animationDelay = `${Math.random() * 6}s`;
@@ -2190,16 +2001,8 @@
       }
     }
 
-    setInterval(() => {
-      if (activeTab === 'protocol') {
-        renderOathBanner();
-      }
-    }, 30000);
-
-    window.addEventListener('DOMContentLoaded', () => {
-      initEmbers();
-      renderAll();
-    });
+    initEmbers();
+    renderAll();
   </script>
 </body>
 </html>
